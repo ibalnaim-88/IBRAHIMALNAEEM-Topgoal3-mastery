@@ -1,1994 +1,887 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>خريطة إتقان المنهج | MASTERY MAP - Top Goal 3</title>
-  <!-- خطوط عربية عصرية -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Cairo', 'Tajawal', 'sans-serif'],
-          },
-          colors: {
-            navy: {
-              900: '#0B192C',
-              800: '#132743',
-              700: '#1E3A5F',
-              600: '#2B547E',
-            },
-            skyedu: {
-              500: '#0EA5E9',
-              600: '#0284C7',
-              50: '#F0F9FF',
-            },
-            emerald: {
-              500: '#10B981',
-              600: '#059669',
-              50: '#ECFDF5',
-            },
-            amber: {
-              500: '#F59E0B',
-              600: '#D97706',
-              50: '#FFFBEB',
-            },
-            coral: {
-              500: '#F43F5E',
-              600: '#E11D48',
-              50: '#FFF1F2',
-            }
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    body {
-      font-family: 'Cairo', 'Tajawal', sans-serif;
-      background-color: #F4F7FB;
-      color: #0F172A;
-    }
-    .ltr-text {
-      direction: ltr;
-      unicode-bidi: isolate;
-    }
-    /* شريط تمرير أنيق */
-    ::-webkit-scrollbar {
-      width: 7px;
-      height: 7px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #E2E8F0;
-      border-radius: 10px;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #94A3B8;
-      border-radius: 10px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #64748B;
-    }
-    /* تأثيرات البطاقات التفاعلية */
-    .skill-node {
-      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .skill-node:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.14);
-    }
-    .skill-node.highlighted-rel {
-      ring: 3px;
-      box-shadow: 0 0 0 3px #0EA5E9, 0 10px 20px -5px rgba(14, 165, 233, 0.3);
-    }
-    @media print {
-      .no-print {
-        display: none !important;
-      }
-      body {
-        background: #FFFFFF !important;
-      }
-    }
-  </style>
-</head>
-<body class="min-h-screen flex flex-col">
-
-  <!-- إشعار عائم (Toast Notification) بديل alert() -->
-  <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
-
-  <!-- الشريط العلوي (Header) -->
-  <header class="bg-gradient-to-l from-navy-900 via-navy-800 to-navy-700 text-white shadow-lg sticky top-0 z-40 border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        
-        <!-- الهوية والعنوان -->
-        <div class="flex items-center gap-3.5">
-          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-skyedu-500 to-emerald-500 flex items-center justify-center shadow-md shrink-0">
-            <!-- أيقونة خريطة الإتقان SVG -->
-            <svg class="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
-            </svg>
-          </div>
-          <div>
-            <div class="flex flex-wrap items-center gap-2">
-              <h1 class="text-lg sm:text-xl font-extrabold tracking-tight">خريطة إتقان المنهج <span class="text-skyedu-400 font-bold text-base ltr-text">| MASTERY MAP</span></h1>
-              <span id="header-badge-book" class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-white/15 text-sky-200 border border-white/10">Top Goal 3</span>
-            </div>
-            <p id="header-meta-sub" class="text-xs sm:text-sm text-slate-300 mt-0.5">
-              لغة إنجليزية - السادس الابتدائي - الفصل الدراسي الأول • أ. إبراهيم عبدالرحمن النعيم (مدرسة الإمام السوسي الابتدائية)
-            </p>
-          </div>
-        </div>
-
-        <!-- أدوات التحكم والعداد الزمني -->
-        <div class="flex flex-wrap items-center gap-2.5 no-print">
-          <!-- عداد المدة المتبقية -->
-          <div class="flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/15 px-3 py-1.5 rounded-xl">
-            <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            <div class="text-xs">
-              <span class="text-slate-300">المتبقي للاختبار:</span>
-              <strong id="header-countdown" class="text-amber-300 font-extrabold mr-1">3 أسابيع (21 يومًا)</strong>
-            </div>
-          </div>
-
-          <!-- زر المشاركة والتصدير -->
-          <button onclick="openModal('share-modal')" class="flex items-center gap-1.5 bg-skyedu-600 hover:bg-skyedu-500 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl transition shadow-sm">
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
-            </svg>
-            <span>مشاركة / تصدير</span>
-          </button>
-
-          <!-- زر الإعدادات والتعميم -->
-          <button onclick="openModal('settings-modal')" class="flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl border border-white/15 transition" title="إعدادات وتعميم التطبيق">
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-            </svg>
-            <span class="hidden sm:inline">التعميم والإعدادات</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- مبدّل المسار الرئيسي (مسار المعلم vs مسار الطالب) -->
-      <div class="mt-4 pt-3 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
-        <div class="inline-flex p-1 bg-navy-900/80 rounded-2xl border border-white/10 self-start">
-          <button id="btn-mode-teacher" onclick="switchMode('teacher')" class="flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-skyedu-600 text-white shadow">
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-            </svg>
-            <span>مسار المعلم (لوحة القيادة والتخطيط)</span>
-          </button>
-          <button id="btn-mode-student" onclick="switchMode('student')" class="flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-slate-300 hover:text-white">
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-            </svg>
-            <span>مسار الطالب (التشخيص والتدريب التكيفي)</span>
-          </button>
-        </div>
-
-        <!-- مؤشر الإتقان الكلي السريع -->
-        <div class="flex items-center gap-3 bg-white/5 px-3.5 py-1.5 rounded-xl border border-white/10">
-          <span class="text-xs text-slate-300">مؤشر الإتقان العام:</span>
-          <div class="w-28 sm:w-36 h-2.5 bg-navy-900 rounded-full overflow-hidden">
-            <div id="global-mastery-bar" class="h-full bg-emerald-500 transition-all duration-500" style="width: 0%"></div>
-          </div>
-          <span id="global-mastery-text" class="text-xs font-extrabold text-emerald-400">0%</span>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- المحتوى الرئيسي -->
+<!-- ... existing code ... -->
+  <!-- ========================================================= -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
 
-    <!-- ========================================================= -->
-    <!-- أولاً: مسار المعلم (TEACHER DASHBOARD)                      -->
-    <!-- ========================================================= -->
-    <section id="view-teacher" class="space-y-6">
+    <!-- ======================================================= -->
+    <!-- أولاً: واجهة الطالب (الافتراضية والوحيدة الظاهرة للطلاب) -->
+    <!-- ======================================================= -->
+    <section id="student-app" class="space-y-6">
 
-      <!-- بطاقات الإحصائيات العلوية -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex items-center justify-between">
-          <div>
-            <p class="text-xs font-semibold text-slate-500">إجمالي مهارات المنهج</p>
-            <p id="stat-total-skills" class="text-2xl font-extrabold text-navy-900 mt-1">16</p>
-            <p class="text-[11px] text-slate-400 mt-0.5">موزعة على 5 وحدات دراسية</p>
-          </div>
-          <div class="w-11 h-11 rounded-xl bg-skyedu-50 text-skyedu-600 flex items-center justify-center">
-            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-            </svg>
-          </div>
-        </div>
+      <!-- شريط تبويبات الطالب الخمسة -->
+      <nav class="bg-white p-2 rounded-2xl shadow-sm border border-slate-200 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 no-print">
+        <button onclick="switchStudentTab('map')" id="s-tab-map" class="s-tab-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-navy-800 text-white shadow-sm transition flex items-center justify-center gap-1.5">
+          <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
+          <span>1. خريطة الإتقان</span>
+        </button>
+        <button onclick="switchStudentTab('study')" id="s-tab-study" class="s-tab-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 hover:bg-slate-100 transition flex items-center justify-center gap-1.5">
+          <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+          <span>2. الشروحات والفيديو</span>
+        </button>
+        <button onclick="switchStudentTab('diagnostic')" id="s-tab-diagnostic" class="s-tab-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 hover:bg-slate-100 transition flex items-center justify-center gap-1.5">
+          <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>
+          <span>3. التشخيصي (15)</span>
+        </button>
+        <button onclick="switchStudentTab('adaptive')" id="s-tab-adaptive" class="s-tab-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 hover:bg-slate-100 transition flex items-center justify-center gap-1.5">
+          <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+          <span>4. التدريب التكيفي</span>
+        </button>
+        <button onclick="switchStudentTab('plan')" id="s-tab-plan" class="s-tab-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 hover:bg-slate-100 transition flex items-center justify-center gap-1.5 col-span-2 sm:col-span-1">
+          <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+          <span>5. خطتي الشخصية</span>
+        </button>
+      </nav>
 
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-coral-500/20 flex items-center justify-between">
-          <div>
-            <p class="text-xs font-semibold text-coral-600">أولوية مرتفعة (ركائز)</p>
-            <p id="stat-high-priority" class="text-2xl font-extrabold text-coral-600 mt-1">7</p>
-            <p class="text-[11px] text-slate-400 mt-0.5">تتطلب تركيزًا مكثفًا وتطبيقًا</p>
-          </div>
-          <div class="w-11 h-11 rounded-xl bg-coral-50 text-coral-600 flex items-center justify-center">
-            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-            </svg>
-          </div>
-        </div>
-
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-amber-500/20 flex items-center justify-between">
-          <div>
-            <p class="text-xs font-semibold text-amber-600">أولوية متوسطة (داعمة)</p>
-            <p id="stat-med-priority" class="text-2xl font-extrabold text-amber-600 mt-1">5</p>
-            <p class="text-[11px] text-slate-400 mt-0.5">مفردات وتراكيب سياقية</p>
-          </div>
-          <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
-            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-            </svg>
-          </div>
-        </div>
-
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-emerald-500/20 flex items-center justify-between">
-          <div>
-            <p class="text-xs font-semibold text-emerald-600">مراجعة سريعة / متقنة</p>
-            <p id="stat-quick-priority" class="text-2xl font-extrabold text-emerald-600 mt-1">4</p>
-            <p class="text-[11px] text-slate-400 mt-0.5">تنشيط ذاكرة واستيعاب عام</p>
-          </div>
-          <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-          </div>
-        </div>
+      <!-- تبويب الطالب 1: خريطة الإتقان التفاعلية -->
+<!-- ... existing code ... -->
+        <!-- حاوية الوحدات والمهارات -->
+        <div id="student-map-container" class="space-y-5"></div>
       </div>
 
-      <!-- تبويبات مسار المعلم الفرعية -->
-      <div class="bg-white rounded-2xl p-2 shadow-sm border border-slate-200 flex flex-wrap gap-2 no-print">
-        <button onclick="switchTeacherTab('map')" id="t-tab-map" class="t-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-navy-800 text-white transition flex items-center gap-2">
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>
-          <span>1. خريطة المهارات المترابطة</span>
-        </button>
-        <button onclick="switchTeacherTab('plan')" id="t-tab-plan" class="t-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 transition flex items-center gap-2">
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
-          <span>2. خطة المراجعة الصفية (3 أسابيع)</span>
-        </button>
-        <button onclick="switchTeacherTab('analytics')" id="t-tab-analytics" class="t-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 transition flex items-center gap-2">
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
-          <span>3. قياس الإتقان القبلي والبعدي</span>
-        </button>
-        <button onclick="switchTeacherTab('sources')" id="t-tab-sources" class="t-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 transition flex items-center gap-2">
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
-          <span>4. مرجعية المنهج ومبررات الأولوية</span>
-        </button>
-      </div>
-
-      <!-- التبويب الفرعي 1: خريطة المهارات التفاعلية -->
-      <div id="teacher-panel-map" class="space-y-5">
-        <!-- شريط التصفية والبحث -->
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3 no-print">
-          <div class="flex flex-wrap items-center gap-2">
-            <select id="filter-unit" onchange="renderSkillMap()" class="bg-slate-50 border border-slate-300 text-slate-800 text-xs sm:text-sm rounded-xl px-3 py-2 font-semibold focus:outline-none focus:border-skyedu-500">
-              <option value="all">جميع الوحدات (Welcome + Units 1-4)</option>
-              <option value="U0">Welcome! (الوحدة التمهيدية)</option>
-              <option value="U1">Unit 1: Living Things</option>
-              <option value="U2">Unit 2: Lifestyles</option>
-              <option value="U3">Unit 3: Interests</option>
-              <option value="U4">Unit 4: Professions</option>
-            </select>
-
-            <select id="filter-priority" onchange="renderSkillMap()" class="bg-slate-50 border border-slate-300 text-slate-800 text-xs sm:text-sm rounded-xl px-3 py-2 font-semibold focus:outline-none focus:border-skyedu-500">
-              <option value="all">جميع الأولويات</option>
-              <option value="high">أولوية مرتفعة (ركائز أساسية)</option>
-              <option value="medium">أولوية متوسطة (مهارات داعمة)</option>
-              <option value="quick">مراجعة سريعة (تنشيط معرفي)</option>
-            </select>
-
-            <select id="filter-type" onchange="renderSkillMap()" class="bg-slate-50 border border-slate-300 text-slate-800 text-xs sm:text-sm rounded-xl px-3 py-2 font-semibold focus:outline-none focus:border-skyedu-500">
-              <option value="all">جميع المجالات (قواعد/مفردات/قراءة)</option>
-              <option value="grammar">القواعد النحوية (Grammar)</option>
-              <option value="vocab">المفردات والتراكيب (Vocabulary)</option>
-              <option value="reading">الفهم القرائي والتكامل (Reading & CLIL)</option>
-            </select>
-          </div>
-
-          <div class="flex items-center gap-2">
-            <div class="relative flex-1 md:w-64">
-              <input type="text" id="filter-search" oninput="renderSkillMap()" placeholder="ابحث عن قاعدة أو مفردة..." class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-xs sm:text-sm rounded-xl pr-9 pl-3 py-2 focus:outline-none focus:border-skyedu-500" />
-              <svg class="w-4 h-4 text-slate-400 absolute right-3 top-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-              </svg>
-            </div>
-            <button onclick="resetFilters()" class="text-xs font-bold text-slate-500 hover:text-navy-800 px-2.5 py-2 rounded-xl hover:bg-slate-100 transition">إعادة ضبط</button>
-          </div>
-        </div>
-
-        <!-- تنبيه الترابط المعرفي -->
-        <div class="bg-skyedu-50 border border-skyedu-500/30 rounded-2xl p-3.5 flex items-center justify-between gap-3 text-xs sm:text-sm text-navy-800">
-          <div class="flex items-center gap-2.5">
-            <span class="w-7 h-7 rounded-lg bg-skyedu-500 text-white flex items-center justify-center shrink-0 font-bold">i</span>
-            <p><strong>تفاعل ذكي:</strong> مرّر المؤشر على أي بطاقة مهارة لإبراز <strong>المهارات المرتبطة بها</strong> في الوحدات الأخرى، أو انقر عليها لفتح <strong>البطاقة التشخيصية والعلاجية</strong> للمعلم.</p>
-          </div>
-          <span id="visible-skills-count" class="px-2.5 py-1 rounded-lg bg-white font-bold text-skyedu-600 shrink-0 border border-skyedu-200">16 مهارة</span>
-        </div>
-
-        <!-- شبكة الوحدات والمهارات المترابطة -->
-        <div id="skills-map-container" class="space-y-6">
-          <!-- يتم التوليد ديناميكيًا عبر JS -->
-        </div>
-      </div>
-
-      <!-- التبويب الفرعي 2: خطة المراجعة الصفية (3 أسابيع) -->
-      <div id="teacher-panel-plan" class="hidden space-y-5">
-        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+      <!-- تبويب الطالب 2 (الجديد): الشروحات والمفردات والفيديو (ملف المراجعة الشامل) -->
+      <div id="s-panel-study" class="hidden space-y-5">
+        <!-- شريط الأدوات الذكي -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 space-y-3.5 no-print">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <div>
-              <h2 class="text-lg font-extrabold text-navy-900">خطة المراجعة الصفية الموزعة زمنيًا (3 أسابيع / 15 حصة)</h2>
-              <p class="text-xs sm:text-sm text-slate-500 mt-1">مبنية وفق مبدأ الأولوية المعرفية: التأسيس النحوي أولًا، ثم التراكيب المتقدمة، ثم التكامل والتقويم البعدي.</p>
+              <h2 class="text-lg sm:text-xl font-extrabold text-navy-900">ملف المراجعة الشامل: الشروحات والمفردات والفيديو</h2>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">دليلك الكامل لقواعد <span class="en-box font-semibold">Top Goal 3</span>، القاموس الناطق، وفيديوهات الشرح الموثوقة.</p>
             </div>
-            <div class="flex items-center gap-2 no-print">
-              <button onclick="window.print()" class="bg-navy-800 hover:bg-navy-700 text-white text-xs font-bold px-4 py-2 rounded-xl flex items-center gap-1.5 transition">
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" /></svg>
-                <span>طباعة الخطة</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- شريط تقدم تنفيذ الخطة -->
-          <div class="my-4 bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 flex items-center justify-between gap-4">
-            <span class="text-xs sm:text-sm font-bold text-navy-800">نسبة إنجاز خطة المراجعة الصفية:</span>
-            <div class="flex-1 max-w-md h-3 bg-slate-200 rounded-full overflow-hidden">
-              <div id="plan-progress-bar" class="h-full bg-skyedu-600 transition-all duration-300" style="width: 0%"></div>
-            </div>
-            <span id="plan-progress-text" class="text-xs sm:text-sm font-extrabold text-skyedu-600">0 / 15 حصة</span>
-          </div>
-
-          <!-- الأسابيع الثلاثة -->
-          <div id="revision-plan-container" class="grid grid-cols-1 lg:grid-cols-3 gap-5 mt-4">
-            <!-- يتم التوليد ديناميكيًا -->
-          </div>
-        </div>
-      </div>
-
-      <!-- التبويب الفرعي 3: قياس الإتقان القبلي والبعدي -->
-      <div id="teacher-panel-analytics" class="hidden space-y-5">
-        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
-            <div>
-              <h2 class="text-lg font-extrabold text-navy-900">أداة قياس أثر المراجعة (التقويم القبلي vs التقويم البعدي)</h2>
-              <p class="text-xs sm:text-sm text-slate-500 mt-1">أدخل متوسط نسب إتقان طلاب الفصل لكل وحدة قبل المراجعة وبعدها لقياس فاعلية التدخل العلاجي.</p>
-            </div>
-            <button onclick="syncStudentResultToPreTest()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2 rounded-xl transition shadow-sm no-print">
-              استيراد نتيجة التشخيص الحالي إلى القياس
+            <button onclick="window.print()" class="bg-navy-800 hover:bg-navy-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition flex items-center gap-2 self-start lg:self-auto shadow-sm">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" /></svg>
+              <span>طباعة ملخص المراجعة</span>
             </button>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-5">
-            <!-- جدول الإدخال -->
-            <div class="lg:col-span-6 overflow-x-auto">
-              <table class="w-full text-right border-collapse">
-                <thead>
-                  <tr class="bg-slate-100 text-navy-900 text-xs font-bold">
-                    <th class="p-3 rounded-r-xl">الوحدة الدراسية</th>
-                    <th class="p-3 text-center">القبلي (%)</th>
-                    <th class="p-3 text-center">البعدي (%)</th>
-                    <th class="p-3 text-center rounded-l-xl">مقدار التحسن</th>
-                  </tr>
-                </thead>
-                <tbody id="pre-post-table-body" class="divide-y divide-slate-100 text-xs sm:text-sm">
-                  <!-- يتم التوليد ديناميكيًا -->
-                </tbody>
-              </table>
-            </div>
+          <!-- فلاتر الوحدات -->
+          <div class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-100" id="study-unit-pills">
+            <button onclick="setStudyUnit('all')" data-unit="all" class="st-u-pill px-3 py-1.5 rounded-xl text-xs font-extrabold bg-navy-800 text-white transition">الكل</button>
+            <button onclick="setStudyUnit('W')" data-unit="W" class="st-u-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Welcome</button>
+            <button onclick="setStudyUnit('U1')" data-unit="U1" class="st-u-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">الوحدة 1: Living Things</button>
+            <button onclick="setStudyUnit('U2')" data-unit="U2" class="st-u-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">الوحدة 2: Lifestyles</button>
+            <button onclick="setStudyUnit('U3')" data-unit="U3" class="st-u-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">الوحدة 3: Interests</button>
+            <button onclick="setStudyUnit('U4')" data-unit="U4" class="st-u-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">الوحدة 4: Professions</button>
+          </div>
 
-            <!-- الرسم البياني التفاعلي SVG -->
-            <div class="lg:col-span-6 bg-slate-50 rounded-2xl p-4 border border-slate-200/80 flex flex-col justify-between">
-              <div class="flex items-center justify-between mb-3">
-                <h3 class="text-sm font-extrabold text-navy-900">مقارنة الأداء البصرية حسب الوحدات</h3>
-                <div class="flex items-center gap-3 text-xs">
-                  <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-amber-400 inline-block"></span> قبلي</span>
-                  <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-emerald-500 inline-block"></span> بعدي</span>
-                </div>
-              </div>
-              <div id="pre-post-chart" class="w-full h-60 flex items-end justify-around gap-2 pt-6 pb-2 px-2 border-b border-slate-300">
-                <!-- أعمدة الرسم البياني -->
-              </div>
-              <div id="analytics-summary-box" class="mt-3 p-3 rounded-xl bg-white border border-slate-200 text-xs text-slate-700 font-medium">
-                <!-- ملخص التحسن -->
-              </div>
+          <!-- فلاتر القسم الفرعي + البحث الفوري -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-1.5" id="study-section-pills">
+              <button onclick="setStudySection('all')" data-sec="all" class="st-s-pill px-3 py-1.5 rounded-xl text-xs font-extrabold bg-skyEdu-600 text-white transition">الكل</button>
+              <button onclick="setStudySection('grammar')" data-sec="grammar" class="st-s-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-skyEdu-50 text-skyEdu-700 hover:bg-sky-100 transition">شروحات القواعد (14)</button>
+              <button onclick="setStudySection('vocab')" data-sec="vocab" class="st-s-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-emeraldEdu-50 text-emeraldEdu-700 hover:bg-emerald-100 transition">قاموس المفردات</button>
+              <button onclick="setStudySection('videos')" data-sec="videos" class="st-s-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-crimsonEdu-50 text-crimsonEdu-700 hover:bg-rose-100 transition">فيديوهات الشرح</button>
+            </div>
+            <div class="relative flex-1 max-w-md">
+              <input type="text" id="study-search-input" oninput="renderStudyHub()" placeholder="ابحث بالعربية أو الإنجليزية (مثال: Passive، سلحفاة، since)..." class="w-full bg-slate-50 border border-slate-300 rounded-xl pr-9 pl-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-skyEdu-500" />
+              <svg class="w-4 h-4 text-slate-400 absolute right-3 top-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
             </div>
           </div>
         </div>
+
+        <!-- القسم الفرعي (أ): شروحات القواعد المبسطة -->
+        <div id="study-grammar-section" class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base sm:text-lg font-extrabold text-navy-900 flex items-center gap-2">
+              <span class="w-2.5 h-6 rounded-full bg-skyEdu-500 inline-block"></span>
+              <span>شروحات القواعد المبسطة (Grammar Guide)</span>
+            </h3>
+            <span id="grammar-count-badge" class="text-xs font-bold text-slate-500"></span>
+          </div>
+          <div id="study-grammar-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- القسم الفرعي (ب): قاموس المفردات التفاعلي المترجم -->
+        <div id="study-vocab-section" class="space-y-4">
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+            <div>
+              <h3 class="text-base sm:text-lg font-extrabold text-navy-900 flex items-center gap-2">
+                <span class="w-2.5 h-6 rounded-full bg-emeraldEdu-500 inline-block"></span>
+                <span>قاموس المفردات التفاعلي الناطق</span>
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">انقر على أيقونة السماعة 🔊 للاستماع للنطق، أو فعّل وضع «اختبر حفظك».</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="vocab-mastered-counter" class="px-3 py-1.5 rounded-xl bg-emeraldEdu-50 border border-emerald-200 text-emeraldEdu-700 text-xs font-extrabold">حفظت: 0 / 0</span>
+              <select id="flashcard-mode-select" onchange="renderStudyVocab()" class="bg-amberEdu-50 border border-amber-300 text-amber-900 text-xs font-extrabold rounded-xl px-3 py-1.5 focus:outline-none">
+                <option value="normal">عرض عادي (إنجليزي + عربي)</option>
+                <option value="hide-ar">اختبر حفظك: إخفاء العربي</option>
+                <option value="hide-en">اختبر حفظك: إخفاء الإنجليزي</option>
+              </select>
+            </div>
+          </div>
+          <div id="study-vocab-container" class="space-y-4"></div>
+        </div>
+
+        <!-- القسم الفرعي (ج): مكتبة فيديوهات شرح المنهج -->
+        <div id="study-videos-section" class="space-y-4 no-print">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base sm:text-lg font-extrabold text-navy-900 flex items-center gap-2">
+              <span class="w-2.5 h-6 rounded-full bg-crimsonEdu-500 inline-block"></span>
+              <span>مكتبة فيديوهات شرح المنهج (يوتيوب)</span>
+            </h3>
+            <span id="videos-count-badge" class="text-xs font-bold text-slate-500"></span>
+          </div>
+          <div id="study-videos-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
       </div>
 
-      <!-- التبويب الفرعي 4: مرجعية المنهج ومبررات التصنيف -->
-      <div id="teacher-panel-sources" class="hidden space-y-5">
-        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
-          <h2 class="text-lg font-extrabold text-navy-900">المنهجية العلمية لتصنيف الأولويات والمصادر المعتمدة</h2>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="p-4 rounded-2xl bg-coral-50 border border-coral-500/20">
-              <div class="flex items-center gap-2 text-coral-600 font-extrabold text-sm mb-2">
-                <span class="w-3 h-3 rounded-full bg-coral-500"></span>
-                <span>الأولوية المرتفعة (ركائز الاختبار)</span>
+      <!-- تبويب الطالب 3: التقويم التشخيصي (15 سؤالًا) -->
+<!-- ... existing code ... -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
+              <div class="flex gap-2">
+                <button onclick="exportAllJSON()" class="bg-slate-100 hover:bg-slate-200 text-navy-800 text-xs font-bold px-3.5 py-2 rounded-xl">تصدير JSON</button>
+                <label class="bg-slate-100 hover:bg-slate-200 text-navy-800 text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer">
+                  استيراد JSON
+                  <input type="file" accept=".json" onchange="importAllJSON(event)" class="hidden" />
+                </label>
               </div>
-              <p class="text-xs text-slate-700 leading-relaxed">
-                تشمل القواعد النحوية المحورية التي تُبنى عليها الجمل في اللغة الإنجليزية وتُعد موضع قياس مباشر في الاختبارات التحريرية (مثل: تحويل المبني للمجهول، الجمل الشرطية، المضارع التام مع for/since، والربط بالماضي المستمر وضمائر الوصل).
-              </p>
-            </div>
-            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-500/20">
-              <div class="flex items-center gap-2 text-amber-600 font-extrabold text-sm mb-2">
-                <span class="w-3 h-3 rounded-full bg-amber-500"></span>
-                <span>الأولوية المتوسطة (مهارات داعمة)</span>
-              </div>
-              <p class="text-xs text-slate-700 leading-relaxed">
-                تشمل المفردات الأساسية للوحدات (الكائنات الحية، الصحة والأطعمة، المهن المستقبلية) والتراكيب السياقية المكملة (مثل جمل where والاشتقاق الصرفي -ion)، وهي ضرورية لفهم نصوص القراءة والإجابة عن أسئلة الاختيار والمزاوجة.
-              </p>
-            </div>
-            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-500/20">
-              <div class="flex items-center gap-2 text-emerald-600 font-extrabold text-sm mb-2">
-                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
-                <span>المراجعة السريعة (تنشيط واستيعاب)</span>
-              </div>
-              <p class="text-xs text-slate-700 leading-relaxed">
-                تشمل مهارات التواصل التمهيدية وموضوعات الثقافة العامة والتكامل المعرفي (CLIL) والأمان الرقمي، وتُراجع سريعًا لتعزيز الطلاقة القرائية دون استنزاف زمن الحصص المخصصة للقواعد التأسيسية.
-              </p>
+              <button onclick="saveTeacherSettings()" class="bg-skyEdu-600 hover:bg-skyEdu-500 text-white text-xs sm:text-sm font-extrabold px-5 py-2.5 rounded-xl shadow-sm">حفظ التغييرات</button>
             </div>
           </div>
 
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-1.5">
-            <p class="font-bold text-navy-900">المصادر المعتمدة في بناء الخريطة:</p>
-            <ul class="list-disc list-inside space-y-1">
-              <li>كتاب الطالب والنشاط (Top Goal 3 - الصف السادس الابتدائي - الفصل الدراسي الأول - طبعة وزارة التعليم 1448هـ / 2026م).</li>
-              <li>الأدلة الإرشادية لنواتج التعلم المستهدفة في مادة اللغة الإنجليزية للمرحلة الابتدائية (بوابة عين التعليمية - ien.edu.sa).</li>
-              <li>ملاحظة مهنية: التصنيف مبني على الترابط المعرفي وأهمية المهارة دون افتراض أوزان نسبية غير منشورة رسميًا.</li>
-            </ul>
+          <!-- المصادر والمنهجية -->
+<!-- ... existing code ... -->
+            <div class="p-3 rounded-xl bg-skyEdu-50 border border-skyEdu-200 text-navy-800 font-semibold">
+              ملاحظة الأمان: تُحفظ حالة فتح بوابة المعلم في <span class="en-box">sessionStorage</span> فقط، مما يضمن عودة التطبيق تلقائيًا لوضع الطالب بمجرد إغلاق المتصفح.
+            </div>
           </div>
+        </div>
+
+        <!-- إدارة روابط فيديوهات الشرح للطلاب -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+          <div class="border-b border-slate-100 pb-3">
+            <h2 class="text-base sm:text-lg font-extrabold text-navy-900">إدارة مكتبة فيديوهات الشرح للطلاب</h2>
+            <p class="text-xs text-slate-500 mt-0.5">يمكنك إضافة روابط شرح فيديو جديدة أو حذف روابط موجودة لتظهر فورًا في تبويب «الشروحات والفيديو».</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 text-xs">
+            <select id="new-vid-unit" class="md:col-span-2 border border-slate-300 rounded-xl px-3 py-2 font-bold bg-slate-50">
+              <option value="W">Welcome</option>
+              <option value="U1">Unit 1</option>
+              <option value="U2">Unit 2</option>
+              <option value="U3">Unit 3</option>
+              <option value="U4">Unit 4</option>
+            </select>
+            <input type="text" id="new-vid-title" placeholder="عنوان الفيديو التعليمي..." class="md:col-span-4 border border-slate-300 rounded-xl px-3 py-2" />
+            <input type="url" id="new-vid-url" placeholder="رابط يوتيوب (https://www.youtube.com/watch?v=...)" class="md:col-span-4 border border-slate-300 rounded-xl px-3 py-2 en-box" />
+            <button onclick="addTeacherVideo()" class="md:col-span-2 bg-emeraldEdu-600 hover:bg-emeraldEdu-500 text-white font-extrabold rounded-xl py-2 px-3 transition">+ إضافة فيديو</button>
+          </div>
+          <div id="teacher-videos-manage-list" class="max-h-60 overflow-y-auto divide-y divide-slate-100 border border-slate-200 rounded-xl"></div>
         </div>
       </div>
 
     </section>
-
-    <!-- ========================================================= -->
-    <!-- ثانيًا: مسار الطالب (STUDENT ADAPTIVE PATH)                -->
-    <!-- ========================================================= -->
-    <section id="view-student" class="hidden space-y-6">
-
-      <!-- بطاقة الترحيب وحالة الطالب -->
-      <div class="bg-gradient-to-l from-navy-800 to-navy-700 text-white rounded-2xl p-5 sm:p-6 shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <span class="px-3 py-1 rounded-full bg-skyedu-500/20 text-sky-300 text-xs font-bold border border-skyedu-400/30">مسار التعلم التكيفي الذكي</span>
-          <h2 class="text-xl sm:text-2xl font-extrabold mt-2">أهلًا بك يا بطل في رحلة إتقان <span class="ltr-text text-amber-300">Top Goal 3</span></h2>
-          <p class="text-xs sm:text-sm text-slate-300 mt-1">ابدأ بالتقويم التشخيصي السريع لنحدد نقاط قوتك، ونصمم لك تدريبات ذكية وخطة مراجعة تناسب مستواك تمامًا.</p>
-        </div>
-        <div class="flex flex-wrap gap-2.5 shrink-0">
-          <button onclick="switchStudentTab('diagnostic')" id="s-tab-diagnostic" class="s-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-500 text-white shadow transition">
-            1. التقويم التشخيصي (15 سؤالًا)
-          </button>
-          <button onclick="switchStudentTab('adaptive')" id="s-tab-adaptive" class="s-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/10 hover:bg-white/20 text-white transition">
-            2. التدريبات التكيفية
-          </button>
-          <button onclick="switchStudentTab('myplan')" id="s-tab-myplan" class="s-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/10 hover:bg-white/20 text-white transition">
-            3. خطتي الشخصية والتقرير
-          </button>
-        </div>
-      </div>
-
-      <!-- 1. لوحة التقويم التشخيصي للطالب -->
-      <div id="student-panel-diagnostic" class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
-          <div>
-            <h3 class="text-lg font-extrabold text-navy-900">الاختبار التشخيصي الشامل للمنهج</h3>
-            <p class="text-xs sm:text-sm text-slate-500">أجب عن الأسئلة التالية بدقة ليقوم النظام بتحليل إتقانك في كل مهارة من مهارات الكتاب.</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <input type="text" id="student-name-input" placeholder="اكتب اسمك هنا (اختياري)..." class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-skyedu-500" />
-            <button onclick="resetDiagnostic()" class="text-xs font-bold text-coral-600 hover:bg-coral-50 px-3 py-2 rounded-xl border border-coral-200 transition">إعادة المحاولة</button>
-          </div>
-        </div>
-
-        <!-- حاوية الأسئلة التشخيصية -->
-        <div id="diagnostic-questions-list" class="space-y-4 mt-5">
-          <!-- يتم التوليد ديناميكيًا -->
-        </div>
-
-        <div class="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p class="text-xs text-slate-500">سيتم حفظ نتيجتك تلقائيًا وتحديث خريطة الإتقان وخطة المراجعة الشخصية.</p>
-          <button onclick="submitDiagnostic()" class="w-full sm:w-auto bg-gradient-to-l from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white font-extrabold text-sm px-8 py-3 rounded-xl shadow-md transition">
-            اعتماد الإجابات وتحليل المستوى
-          </button>
-        </div>
-      </div>
-
-      <!-- 2. لوحة التدريبات التكيفية الذكية -->
-      <div id="student-panel-adaptive" class="hidden space-y-5">
-        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
-            <div>
-              <h3 class="text-lg font-extrabold text-navy-900">مولّد التدريبات التكيفية المخصصة</h3>
-              <p class="text-xs sm:text-sm text-slate-500">يولّد هذا المحرك تدريبات مركزة بناءً على المهارات التي تحتاج إلى تحسين في تشخيصك.</p>
-            </div>
-            <button onclick="generateAdaptiveDrill()" class="bg-skyedu-600 hover:bg-skyedu-500 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition shadow-sm">
-              توليد دفعة تدريبات جديدة
-            </button>
-          </div>
-
-          <div id="adaptive-drill-container" class="mt-5 space-y-4">
-            <!-- يتم توليد التدريبات التكيفية هنا -->
-          </div>
-        </div>
-      </div>
-
-      <!-- 3. خطة الطالب الشخصية وتقرير الإتقان -->
-      <div id="student-panel-myplan" class="hidden space-y-5">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <!-- ملخص إتقان المهارات -->
-          <div class="lg:col-span-5 bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
-            <h3 class="text-base font-extrabold text-navy-900 border-b border-slate-100 pb-3">بطاقة تشخيص المهارات</h3>
-            <div id="student-mastery-breakdown" class="space-y-3">
-              <!-- تفصيل المهارات المتقنة وغير المتقنة -->
-            </div>
-          </div>
-
-          <!-- الخطة الزمنية الشخصية -->
-          <div class="lg:col-span-7 bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h3 class="text-base font-extrabold text-navy-900">جدول المراجعة الشخصي المتكيف</h3>
-              <button onclick="openModal('share-modal')" class="text-xs font-bold text-skyedu-600 hover:underline">إرسال التقرير للمعلم</button>
-            </div>
-            <div id="student-personal-schedule" class="space-y-3">
-              <!-- جدول الأيام المتبقية -->
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </section>
-
   </main>
+<!-- ... existing code ... -->
+    // الوحدات الخمس
+    const UNITS = [
+      { id: 'W', title: 'Welcome! (الوحدة التمهيدية)', sub: 'التواصل اليومي ومراجعة الأزمنة الأساسية' },
+      { id: 'U1', title: 'Unit 1: Living Things (الكائنات الحية)', sub: 'المبني للمجهول، جمل المكان، وبيئات الحيوانات' },
+      { id: 'U2', title: 'Unit 2: Lifestyles (أنماط الحياة)', sub: 'الجمل الشرطية، المعدود وغير المعدود، والصحة' },
+      { id: 'U3', title: 'Unit 3: Interests (الاهتمامات)', sub: 'المضارع التام، الهوايات، واشتقاق (-ion)' },
+      { id: 'U4', title: 'Unit 4: Professions (المهن)', sub: 'الماضي المستمر، جمل الوصل، ومهن المستقبل' }
+    ];
 
-  <!-- ========================================================= -->
-  <!-- النوافذ المنبثقة (Modals)                                  -->
-  <!-- ========================================================= -->
-
-  <!-- 1. نافذة تفاصيل المهارة للمعلم (Skill Detail Modal) -->
-  <div id="skill-modal" class="fixed inset-0 bg-navy-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
-      <div id="skill-modal-content" class="p-6 space-y-5">
-        <!-- محتوى ديناميكي -->
-      </div>
-    </div>
-  </div>
-
-  <!-- 2. نافذة المشاركة وتصدير/استيراد التقدم (Share & Sync Modal) -->
-  <div id="share-modal" class="fixed inset-0 bg-navy-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <h3 class="text-lg font-extrabold text-navy-900">مشاركة الخريطة ونقل بيانات الإتقان</h3>
-        <button onclick="closeModal('share-modal')" class="text-slate-400 hover:text-slate-700 p-1">✕</button>
-      </div>
-      
-      <div class="space-y-3 text-xs sm:text-sm">
-        <div class="p-3.5 rounded-2xl bg-skyedu-50 border border-skyedu-200 text-navy-800">
-          <p class="font-bold mb-1">1. مشاركة الخريطة مع الطلاب:</p>
-          <p class="text-xs text-slate-600 mb-2">انسخ رمز/بيانات الإعدادات والخريطة لمشاركتها مع طلابك أو لحفظ نسخة احتياطية:</p>
-          <div class="flex gap-2">
-            <input type="text" id="export-code-box" readonly class="flex-1 bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs ltr-text font-mono" />
-            <button onclick="copyExportCode()" class="bg-skyedu-600 hover:bg-skyedu-500 text-white font-bold px-4 py-2 rounded-xl text-xs shrink-0">نسخ الرمز</button>
-          </div>
-        </div>
-
-        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
-          <p class="font-bold text-navy-900 mb-1">2. استيراد نتيجة طالب أو ملف خريطة:</p>
-          <p class="text-xs text-slate-500 mb-2">الصق رمز التقدم المستلم من الطالب هنا لتحديث مؤشرات الإتقان:</p>
-          <textarea id="import-code-box" rows="2" placeholder="الصق الرمز هنا..." class="w-full bg-white border border-slate-300 rounded-xl p-2.5 text-xs ltr-text font-mono focus:outline-none focus:border-skyedu-500"></textarea>
-          <button onclick="importProgressCode()" class="mt-2 w-full bg-navy-800 hover:bg-navy-700 text-white font-bold py-2 rounded-xl text-xs transition">استيراد وتحديث البيانات</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 3. نافذة الإعدادات وتعميم التطبيق (Settings & Generalization Modal) -->
-  <div id="settings-modal" class="fixed inset-0 bg-navy-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <h3 class="text-lg font-extrabold text-navy-900">إعدادات وتعميم الخريطة على أي مادة</h3>
-        <button onclick="closeModal('settings-modal')" class="text-slate-400 hover:text-slate-700 p-1">✕</button>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
-        <div>
-          <label class="block font-bold text-slate-700 mb-1">المادة الدراسية</label>
-          <input type="text" id="cfg-subject" class="w-full border border-slate-300 rounded-xl px-3 py-2" />
-        </div>
-        <div>
-          <label class="block font-bold text-slate-700 mb-1">الصف والفصل</label>
-          <input type="text" id="cfg-grade" class="w-full border border-slate-300 rounded-xl px-3 py-2" />
-        </div>
-        <div>
-          <label class="block font-bold text-slate-700 mb-1">اسم الكتاب / المرجع</label>
-          <input type="text" id="cfg-book" class="w-full border border-slate-300 rounded-xl px-3 py-2" />
-        </div>
-        <div>
-          <label class="block font-bold text-slate-700 mb-1">المدة المتبقية للاختبار</label>
-          <input type="text" id="cfg-duration" class="w-full border border-slate-300 rounded-xl px-3 py-2" />
-        </div>
-        <div>
-          <label class="block font-bold text-slate-700 mb-1">اسم المعلم / المنفذ</label>
-          <input type="text" id="cfg-teacher" class="w-full border border-slate-300 rounded-xl px-3 py-2" />
-        </div>
-        <div>
-          <label class="block font-bold text-slate-700 mb-1">اسم المدرسة</label>
-          <input type="text" id="cfg-school" class="w-full border border-slate-300 rounded-xl px-3 py-2" />
-        </div>
-      </div>
-      <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-        <button onclick="resetAllDefaultData()" class="text-xs font-bold text-coral-600 hover:underline">استعادة بيانات Top Goal 3 الافتراضية</button>
-        <button onclick="saveAppConfig()" class="bg-skyedu-600 hover:bg-skyedu-500 text-white font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm">حفظ التعديلات</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- التذييل -->
-  <footer class="bg-white border-t border-slate-200 py-4 mt-10 text-center text-xs text-slate-500">
-    <p>منصة <strong class="text-navy-800">خريطة إتقان المنهج | MASTERY MAP</strong> — تم التصميم والتحليل التعليمي بناءً على مقرر <span class="ltr-text font-semibold">Top Goal 3</span> (الفصل الدراسي الأول)</p>
-  </footer>
-
-  <!-- ========================================================= -->
-  <!-- المنطق البرمجي وقاعدة بيانات المنهج (JavaScript)           -->
-  <!-- ========================================================= -->
-  <script>
-    // 1. الإعدادات الافتراضية المخصصة للمستخدم
-    const DEFAULT_CONFIG = {
-      subject: 'لغة إنجليزية',
-      grade: 'السادس الابتدائي - الفصل الدراسي الأول',
-      book: 'Top Goal 3',
-      teacher: 'أ. إبراهيم عبدالرحمن النعيم',
-      school: 'مدرسة الإمام السوسي الابتدائية',
-      duration: '3 أسابيع (21 يومًا)'
-    };
-
-    // 2. قاعدة بيانات المنهج المستخرجة بدقة من ملف PDF (Top Goal 3: Welcome + Units 1-4)
-    const CURRICULUM_DATA = [
+    // =========================================================
+    // قاعدة بيانات الشروحات التفصيلية (14 قاعدة من كتاب Top Goal 3)
+    // =========================================================
+    const GRAMMAR_GUIDES = [
       {
-        unitId: 'U0',
-        unitTitle: 'Welcome! (الوحدة التمهيدية)',
-        unitSubtitle: 'مراجعة التأسيس اللغوي والتواصل الصفي (ص 4 - 9)',
-        skills: [
-          {
-            id: 'S0_1',
-            title: 'مراجعة الأزمنة الأساسية والمقارنة والمستقبل',
-            enTitle: 'Simple Present/Progressive, Past tenses, Comparatives & Future',
-            type: 'grammar',
-            priority: 'high',
-            outcome: 'يميز الطالب بين الروتين اليومي والحدث الآني، ويستخدم صيغ المقارنة والتفضيل والتخطيط المستقبلي (going to / will / may / might) بدقة.',
-            rationale: 'ركيزة تراكمية لا غنى عنها؛ لأن قواعد الوحدات (1-4) تبني مباشرة على تصريف الأفعال في المضارع والماضي.',
-            commonErrors: [
-              'الخلط بين المضارع البسيط (usually rides) والمضارع المستمر (is taking this week).',
-              'نسيان إضافة than في المقارنة أو the في التفضيل (longer than / the longest).',
-              'الخلط بين القرار الأكيد (going to) والاحتمال غير المؤكد (may / might).'
-            ],
-            diagnosticQ: {
-              q: 'Sofia usually ______ her bike to school, but this week she is taking the bus.',
-              options: ['ride', 'rides', 'riding', 'is ride'],
-              answer: 1,
-              explanation: 'وجود كلمة usually يدل على المضارع البسيط مع المفرد الغائب (Sofia) فنضيف s للفعل.'
-            },
-            remedialActivity: 'نشاط البطاقات الزمنية المزدوجة: مقارنة جدول الطالب المعتاد (Usually) بجدوله هذا الأسبوع (This week) في جملتين متقابلتين.'
-            ,relatedSkills: ['S1_2', 'S2_2', 'S4_2']
-          },
-          {
-            id: 'S0_2',
-            title: 'عبارات المحادثة المهذبة ومفردات الترحيب',
-            enTitle: 'Polite Expressions & Classroom Vocabulary',
-            type: 'vocab',
-            priority: 'quick',
-            outcome: 'يستخدم الطالب عبارات الاستجابة المهذبة في الحوار اليومي (agree, at the moment, in a minute, no problem, if you want).',
-            rationale: 'مهارة تواصلية تمهيدية ترد في أسئلة المحادثة والمزاوجة السريعة في بداية الاختبار.',
-            commonErrors: [
-              'استخدام عبارات غير مهذبة مثل Go away! بدلًا من In a minute عند الانشغال.',
-              'الخلط بين معنى at the moment (في هذه اللحظة) و in a minute (بعد قليل).'
-            ],
-            diagnosticQ: {
-              q: 'A: Can you pass me a glass of water?  B: ______, I am coming right now.',
-              options: ['Go away!', 'No problem!', 'Last name', 'At the moment'],
-              answer: 1,
-              explanation: 'عبارة No problem! هي الرد المهذب المناسب للموافقة على المساعدة.'
-            },
-            remedialActivity: 'تمثيل أدوار ثنائي سريع (3 دقائق) لتبديل العبارات الفظة بعبارات مهذبة من صفحة 6.'
-            ,relatedSkills: ['S2_1']
-          }
-        ]
+        id: 'G1', unit: 'W', skillId: 'W2', pages: 'ص 8',
+        title: 'المضارع البسيط مقابل المضارع المستمر',
+        enTitle: 'Simple Present vs. Present Progressive',
+        formula: 'Routine: Subject + V1 (s/es)  |  Now/Temporary: Subject + am/is/are + V-ing',
+        explanation: 'نستخدم المضارع البسيط للحديث عن العادات والروتين المتكرر (مع كلمات مثل: usually, every week)، بينما نستخدم المضارع المستمر للأحداث التي تقع الآن أو بشكل مؤقت هذا الأسبوع (مع: now, at the moment, this week).',
+        examples: [
+          { en: 'Sofia usually rides her bike to school, but this week she is taking the bus.', ar: 'صوفيا عادةً تركب دراجتها للمدرسة، لكن هذا الأسبوع تستقل الحافلة.' },
+          { en: 'It is raining a lot at the moment!', ar: 'إنها تمطر بغزارة في هذه اللحظة!' }
+        ],
+        warning: 'لا تستخدم المضارع البسيط مع (at the moment / now / this week)، وتذكر إضافة (s) مع المفرد الغائب (he/she/it) في المضارع البسيط.'
       },
       {
-        unitId: 'U1',
-        unitTitle: 'Unit 1: Living Things (الكائنات الحية)',
-        unitSubtitle: 'عالم الحيوان، البيئات، والمبني للمجهول (ص 10 - 21)',
-        skills: [
-          {
-            id: 'S1_1',
-            title: 'المبني للمجهول في المضارع البسيط',
-            enTitle: 'Present Simple Passive (am / is / are + V3 + by)',
-            type: 'grammar',
-            priority: 'high',
-            outcome: 'يحوّل الطالب الجملة من المبني للمعلوم إلى المبني للمجهول للتركيز على الحدث أو المفعول به باستخدام (is/are + التصريف الثالث).',
-            rationale: 'قاعدة نحوية جديدة ومحورية في الوحدة الأولى، وتتكرر في أسئلة الاختيار من متعدد وتحويل الجمل.',
-            commonErrors: [
-              'استخدام الفعل في المصدر بدل التصريف الثالث (are eat بدلًا من are eaten).',
-              'الخلط بين المفرد والجمع في الفعل المساعد (Insects is eaten والصواب Insects are eaten).',
-              'حذف حرف الجر by عند ذكر الفاعل الحقيقي.'
-            ],
-            diagnosticQ: {
-              q: 'Insects ______ by beetles and other small animals.',
-              options: ['eat', 'is eaten', 'are eaten', 'eating'],
-              answer: 2,
-              explanation: 'الكلمة Insects جمع، والجملة مبنية للمجهول في المضارع فنستخدم are + التصريف الثالث eaten.'
-            },
-            remedialActivity: 'لعبة قلب البطاقات (Active -> Passive): سحب بطاقة الفاعل والمفعول وتبديل مواقعهما مع إدخال (is/are + V3).'
-            ,relatedSkills: ['S0_1', 'S1_4']
-          },
-          {
-            id: 'S1_2',
-            title: 'جمل الوصل المكانية باستخدام (Where)',
-            enTitle: 'Where Clauses for Places (The desert is where camels live)',
-            type: 'grammar',
-            priority: 'medium',
-            outcome: 'يربط الطالب بين المكان وما يحدث فيه باستخدام (is/are where) بصيغتي الإثبات والسؤال.',
-            rationale: 'قاعدة داعمة تربط مفردات البيئات بالحيوانات، وتقيس قدرة الطالب على بناء جملة وصفية متكاملة.',
-            commonErrors: [
-              'نسيان فعل الكينونة (is/are) قبل where.',
-              'الخلط بين is للمكان المفرد (The desert is where) و are للأماكن الجمع (Trees are where).'
-            ],
-            diagnosticQ: {
-              q: 'The desert ______ camels live and have long journeys.',
-              options: ['are where', 'is where', 'where is', 'is who'],
-              answer: 1,
-              explanation: 'الصحراء (The desert) مكان مفرد، لذا نستخدم is where للربط المكاني.'
-            },
-            remedialActivity: 'خريطة التوصيل المكاني: ربط صور 4 بيئات (desert, ocean, nest, forest) بجمل تبدأ بـ is where.'
-            ,relatedSkills: ['S1_3', 'S4_3']
-          },
-          {
-            id: 'S1_3',
-            title: 'مفردات الكائنات الحية والبيئات والصفات',
-            enTitle: 'Creatures, Habitats & Animal Traits Vocabulary',
-            type: 'vocab',
-            priority: 'medium',
-            outcome: 'يتعرف الطالب على أسماء الكائنات (beetle, butterfly, tortoise, eagle, octopus, swan) وبيئاتها وصفاتها (extinct, furry, wing, fur, nest).',
-            rationale: 'مفردات أساسية تشكل المعجم اللغوي للوحدة وتدخل في جميع نصوص الفهم القرائي.',
-            commonErrors: [
-              'الخلط بين السلحفاة البرية (tortoise) والديناصورات المنقرضة (extinct dinosaurs).',
-              'عدم التمييز بين الفرو (fur) والأجنحة (wings).'
-            ],
-            diagnosticQ: {
-              q: 'Dinosaurs are now ______; we can only see their bones in museums.',
-              options: ['furry', 'extinct', 'heavy', 'alive'],
-              answer: 1,
-              explanation: 'الديناصورات لم تعد موجودة اليوم، ومعنى منقرضة باللغة الإنجليزية هو extinct.'
-            },
-            remedialActivity: 'تصنيف المفردات في 3 دوائر: (حشرات Insects / حيوانات مائية Water / طيور وصحراء).'
-            ,relatedSkills: ['S1_2', 'S1_4']
-          },
-          {
-            id: 'S1_4',
-            title: 'الفهم القرائي والتكامل العلمي (بيئات وصفات الحيوانات)',
-            enTitle: 'Reading: Animal Environments & Traits (Science CLIL)',
-            type: 'reading',
-            priority: 'medium',
-            outcome: 'يستخرج الطالب المعلومات الصريحة من النصوص العلمية حول تكيف الحيوانات (الجمل، البطريق، الحرباء، الأخطبوط).',
-            rationale: 'يعزز مهارة القراءة الاستيعابية والربط بمادة العلوم كما ورد في صفحات 18-20.',
-            commonErrors: [
-              'التسرع في الإجابة دون العودة لتحديد نوع التكيف (جسدي Body part أم غطاء جسم Body covering أم سلوك Behavior).'
-            ],
-            diagnosticQ: {
-              q: 'Why does a polar bear have thick white fur?',
-              options: ['To swim underwater', 'To hide in the snow and stay warm', 'To fly in the sky', 'To live in the desert'],
-              answer: 1,
-              explanation: 'وفق النص العلمي ص 20، الفرو الأبيض السميك يخفي الدب القطبي في الثلج ويحفظ حرارته.'
-            },
-            remedialActivity: 'جدول الاستخراج السريع: قراءة فقرة قصيرة وتظليل اسم الحيوان وبيئته وميزة تكيفه بثلاثة ألوان.'
-            ,relatedSkills: ['S1_1', 'S1_3']
-          }
-        ]
+        id: 'G2', unit: 'W', skillId: 'W2', pages: 'ص 9',
+        title: 'المقارنة والتفضيل',
+        enTitle: 'Comparative & Superlative Adjectives',
+        formula: 'Comparative: adj + -er + than / more + adj + than  |  Superlative: the + adj + -est / the most + adj',
+        explanation: 'نستخدم المقارنة للمفاضلة بين شيئين أو شخصين بإضافة (-er + than) للصفة القصيرة و(more ... than) للصفة الطويلة. ونستخدم التفضيل لتمييز واحد على مجموعة بـ (the + -est) أو (the most).',
+        examples: [
+          { en: 'Mia has longer hair than Ann.', ar: 'شعر ميا أطول من شعر آن.' },
+          { en: 'Nova has the longest hair.', ar: 'نوفا لديها أطول شعر.' },
+          { en: 'She is more interested in reading than me.', ar: 'هي أكثر اهتمامًا بالقراءة مني.' }
+        ],
+        warning: 'لا تنسَ كلمة (than) في المقارنة وكلمة (the) قبل صفة التفضيل.'
       },
       {
-        unitId: 'U2',
-        unitTitle: 'Unit 2: Lifestyles (أنماط الحياة)',
-        unitSubtitle: 'الصحة والإصابات، الغذاء، والشرطية والكميات (ص 22 - 33)',
-        skills: [
-          {
-            id: 'S2_1',
-            title: 'الجمل الشرطية الصفرية والأولى (Zero & First Conditional)',
-            enTitle: 'Zero Conditional (Facts) vs. First Conditional (Future)',
-            type: 'grammar',
-            priority: 'high',
-            outcome: 'يفرق الطالب بين الحقيقة العلمية العامة (If + Present, Present) والنتيجة المستقبلية المحددة (If + Present, will + inf).',
-            rationale: 'من أهم القواعد التمييزية في الاختبارات النهائية لتعدد صورها في الإثبات والنفي.',
-            commonErrors: [
-              'وضع will في جملة الشرط بعد If مباشرة (If you will go والصواب If you go).',
-              'الخلط بين النتيجة العامة الثابتة والنتيجة المستقبلية.'
-            ],
-            diagnosticQ: {
-              q: 'If you go to the hospital, the doctor ______ you an X-ray.',
-              options: ['give', 'will give', 'gave', 'giving'],
-              answer: 1,
-              explanation: 'هذه حالة شرطية أولى (First Conditional) تعبر عن نتيجة مستقبلية محتملة فنستخدم will + الفعل المجرد.'
-            },
-            remedialActivity: 'معادلة الشرط البصرية: لوحة تفاعلية تقفل خانة (If + مضارع) وتفتح خيارين للنتيجة (حقيقة = مضارع / مستقبل = will).'
-            ,relatedSkills: ['S0_1', 'S2_3']
-          },
-          {
-            id: 'S2_2',
-            title: 'محددات الكمية للمعدود وغير المعدود (a few / a little)',
-            enTitle: 'Quantifiers: a few (Countable) vs. a little (Uncountable)',
-            type: 'grammar',
-            priority: 'high',
-            outcome: 'يستخدم الطالب (a few) قبل الأسماء المعدودة الجمع، و(a little) قبل الأسماء غير المعدودة بدقة.',
-            rationale: 'قاعدة عالية التكرار في الاختبارات وتعتمد مباشرة على تمييز الطالب لأسماء الأطعمة في الوحدة.',
-            commonErrors: [
-              'استخدام a few مع السوائل والحبوب غير المعدودة مثل milk و salt و cereal.',
-              'نسيان حرف الجمع s في الاسم المعدود بعد a few.'
-            ],
-            diagnosticQ: {
-              q: 'Let’s add ______ olives and ______ salt to the pizza.',
-              options: ['a little / a few', 'a few / a little', 'a few / a few', 'a little / a little'],
-              answer: 1,
-              explanation: 'الزيتون (olives) اسم معدود جمع يأخذ a few، بينما الملح (salt) غير معدود يأخذ a little.'
-            },
-            remedialActivity: 'سلة التسوق الذكية: فرز 10 بطاقات طعام إلى سلة (a few) وسلة (a little).'
-            ,relatedSkills: ['S2_3', 'S2_4']
-          },
-          {
-            id: 'S2_3',
-            title: 'مفردات الصحة والإصابات والأطعمة وأدوات المائدة',
-            enTitle: 'Health, Injuries, Food & Tableware Vocabulary',
-            type: 'vocab',
-            priority: 'medium',
-            outcome: 'يسمي الطالب أجزاء الجسم والإصابات (knee, elbow, finger, toe, bandage, pharmacy, sore, broken) والأطعمة (cereal, jam, olives, strawberries).',
-            rationale: 'مفردات حياتية أساسية تخدم قواعد الوحدة الثانية ونصوصها القرائية.',
-            commonErrors: [
-              'الخلط في الإملاء بين الركبة (knee) والسكين (knife) لوجود حرف k الصامت.',
-              'الخلط بين الصيدلية (pharmacy) والدواء (medicine).'
-            ],
-            diagnosticQ: {
-              q: 'I cut my finger with a ______, so I need a bandage from the pharmacy.',
-              options: ['spoon', 'fork', 'knife', 'cereal'],
-              answer: 2,
-              explanation: 'الأداة التي تسبب الجرح عند قطع الخبز هي السكين (knife).'
-            },
-            remedialActivity: 'ربط المشكلة بالحل: بطاقات مطابقة بين الإصابة (cut finger / burned hand) والإجراء المناسب (put a bandage / wash with soap).'
-            ,relatedSkills: ['S2_1', 'S2_2']
-          },
-          {
-            id: 'S2_4',
-            title: 'القراءة والربط الاجتماعي (أطباق العالم وتجارب الطعام)',
-            enTitle: 'Reading & Social Studies: World Dishes & Food Adventures',
-            type: 'reading',
-            priority: 'quick',
-            outcome: 'يقرأ الطالب نصوصًا حول الأطعمة الصحية وأطباق الدول (السعودية وإنتاج التمور، إيطاليا، اليابان، المغرب) ويستخلص المعلومات.',
-            rationale: 'يعزز الثقافة العامة والاستيعاب القرائي السريع مع التركيز على القيم الغذائية الصحية.',
-            commonErrors: [
-              'عدم الانتباه للأرقام والإحصائيات الواردة في الإنفوجرافيك ص 32.'
-            ],
-            diagnosticQ: {
-              q: 'According to the text, Saudi Arabia produces more than 1.5 million tons of ______ every year.',
-              options: ['rice', 'dates', 'olives', 'bread'],
-              answer: 1,
-              explanation: 'وفق الإنفوجرافيك ص 32، تنتج المملكة العربية السعودية أكثر من 1.5 مليون طن من التمور (dates) سنويًا.'
-            },
-            remedialActivity: 'مسابقة البطاقات الثقافية السريعة حول مكونات الأطباق الشهيرة.'
-            ,relatedSkills: ['S2_2', 'S2_3']
-          }
-        ]
+        id: 'G3', unit: 'W', skillId: 'W2', pages: 'ص 9',
+        title: 'خطط المستقبل والاحتمالات',
+        enTitle: 'Future Plans & Predictions (going to / will / may / might)',
+        formula: 'Plan: am/is/are going to + V1  |  Decision: will + V1  |  Possibility: may / might + V1',
+        explanation: 'نستخدم (be going to) للخطط المؤكدة والمجدولة مسبقًا، و(will) للقرارات السريعة لحظة الكلام، و(may / might) عندما لا نكون متأكدين من حدوث الأمر.',
+        examples: [
+          { en: 'I am going to go to football practice on Tuesday.', ar: 'سأذهب لتمرين كرة القدم يوم الثلاثاء (خطة مؤكدة).' },
+          { en: 'I will buy the tickets now.', ar: 'سأشتري التذاكر الآن (قرار فوري).' },
+          { en: 'I might go to a family party on Saturday, but I’m not sure.', ar: 'ربما أذهب لحفل عائلي يوم السبت، لكنني لست متأكدًا.' }
+        ],
+        warning: 'بعد (going to / will / may / might) يأتي الفعل دائمًا في المصدر المجرد (V1) بدون أي إضافات.'
       },
       {
-        unitId: 'U3',
-        unitTitle: 'Unit 3: Interests (الاهتمامات والهوايات)',
-        unitSubtitle: 'الموسيقى والهوايات، والمضارع التام (ص 34 - 45)',
-        skills: [
-          {
-            id: 'S3_1',
-            title: 'المضارع التام مع (How long / for / since)',
-            enTitle: 'Present Perfect Duration: How long, for & since',
-            type: 'grammar',
-            priority: 'high',
-            outcome: 'يسأل الطالب عن مدة استمرار الهواية بـ (How long have/has) ويجيب بدقة مستخدمًا (for) للمدة الزمنية و(since) لبداية الحدث.',
-            rationale: 'القاعدة المحورية للوحدة الثالثة؛ والتمييز بين for و since من أكثر مواضع القياس دقة في الاختبارات.',
-            commonErrors: [
-              'استخدام since مع عدد السنوات أو الشهور (since six years والصواب for six years).',
-              'استخدام for مع أسماء الشهور أو السنوات المحددة (for January / for 2019 والصواب since).',
-              'استخدام الفعل في المصدر بدل التصريف الثالث بعد have/has.'
-            ],
-            diagnosticQ: {
-              q: 'She has taught violin ______ three years, and she has been a teacher ______ 2010.',
-              options: ['since / for', 'for / since', 'for / for', 'since / since'],
-              answer: 1,
-              explanation: 'نستخدم for قبل المدة المحسوبة (three years)، ونستخدم since قبل نقطة البداية المحددة (2010).'
-            },
-            remedialActivity: 'ميزان الزمن (For vs. Since): تصنيف 12 تعبيرًا زمنيًا (2 hours, Monday, 2020, five weeks, I was a baby) في عمودين.'
-            ,relatedSkills: ['S3_2', 'S0_1']
-          },
-          {
-            id: 'S3_2',
-            title: 'المضارع التام مع (just / never) والاشتقاق الصرفي (-ion)',
-            enTitle: 'Present Perfect (just / never) & Suffix (-ion)',
-            type: 'grammar',
-            priority: 'medium',
-            outcome: 'يستخدم الطالب (just) للأحداث المنتهية للتو و(never) لنفي الخبرة السابقة، ويحوّل الأفعال إلى أسماء بإضافة (-ion).',
-            rationale: 'يكمّل بناء زمن المضارع التام ويربط النحو ببناء المفردات (Word Work ص 43).',
-            commonErrors: [
-              'وضع just أو never في نهاية الجملة بدلًا من وضعها بين have/has والتصريف الثالث.',
-              'خطأ إملائي عند إضافة -ion للأفعال المنتهية بحرف e مثل invite -> invitation.'
-            ],
-            diagnosticQ: {
-              q: 'I have ______ been to the pyramids, so I would love to visit them next summer.',
-              options: ['just', 'never', 'since', 'for'],
-              answer: 1,
-              explanation: 'الجزء الثاني من الجملة يوضح أنه يود زيارتها مستقبلًا، مما يدل على أنه لم يزرها أبدًا (never).'
-            },
-            remedialActivity: 'ورشة تحويل الأفعال (Action -> Thing): تدريب كتابي سريع على تحويل (invent, collect, educate, invite).'
-            ,relatedSkills: ['S3_1', 'S3_3']
-          },
-          {
-            id: 'S3_3',
-            title: 'مفردات الموسيقى والهوايات والأنشطة الثقافية',
-            enTitle: 'Music, Hobbies & Cultural Activities Vocabulary',
-            type: 'vocab',
-            priority: 'quick',
-            outcome: 'يميز الطالب مفردات الآلات والفعاليات (oud, violin, drums, concert, festival, prize) والهوايات (collecting stamps, playing chess, writing poetry).',
-            rationale: 'مفردات مألوفة وسهلة الاستيعاب تُستخدم كسياق لأسئلة المضارع التام.',
-            commonErrors: [
-              'الخلط بين منتصف الليل (midnight - 12:00 a.m.) ومنتصف النهار (midday - 12:00 p.m.).'
-            ],
-            diagnosticQ: {
-              q: 'Janadriyah is a famous Saudi ______ that celebrates traditional music and culture.',
-              options: ['instrument', 'festival', 'pyramid', 'stamp'],
-              answer: 1,
-              explanation: 'الجنادرية مهرجان ثقافي وتراثي شهير، وكلمة مهرجان هي festival.'
-            },
-            remedialActivity: 'لعبة التخمين السريع: وصف الهواية في جملة واحدة وعلى الطالب تسميتها.'
-            ,relatedSkills: ['S3_1', 'S3_2']
-          }
-        ]
+        id: 'G4', unit: 'U1', skillId: 'U1S1', pages: 'ص 12–13',
+        title: 'المبني للمجهول في المضارع البسيط',
+        enTitle: 'Present Simple Passive',
+        formula: 'Object + is / are (+ not) + V3 (Past Participle) + (by ...)',
+        explanation: 'نستخدم المبني للمجهول عندما نركز على الحدث أو المفعول به أكثر من الفاعل. نبدأ بالمفعول به ثم نضع (is للمفرد / are للجمع) ثم التصريف الثالث للفعل (V3). وفي السؤال نقدم (Is / Are) في البداية.',
+        examples: [
+          { en: 'Insects are eaten by beetles.', ar: 'تُؤكل الحشرات بواسطة الخنافس.' },
+          { en: 'Butterflies aren’t seen in cold seasons.', ar: 'لا تُرى الفراشات في الفصول الباردة.' },
+          { en: 'Are dinosaur bones found on the Moon?', ar: 'هل تُوجد عظام الديناصورات على القمر؟' }
+        ],
+        table: {
+          headers: ['الفعل (V1)', 'التصريف الثالث (V3)', 'الفعل (V1)', 'التصريف الثالث (V3)'],
+          rows: [
+            ['eat', 'eaten', 'give', 'given'],
+            ['see', 'seen', 'take', 'taken'],
+            ['find', 'found', 'hurt / keep', 'hurt / kept'],
+            ['study', 'studied', 'protect', 'protected']
+          ]
+        },
+        warning: 'أشهر خطأ هو وضع الفعل في المصدر بعد is/are (مثل are eat) والصواب دائمًا التصريف الثالث (are eaten).'
       },
       {
-        unitId: 'U4',
-        unitTitle: 'Unit 4: Professions (المهن المستقبلية والطوارئ)',
-        unitSubtitle: 'مهن المستقبل، الماضي المستمر، وضمائر الوصل (ص 46 - 57)',
-        skills: [
-          {
-            id: 'S4_1',
-            title: 'الربط بين الماضي البسيط والماضي المستمر (when / while)',
-            enTitle: 'Simple Past & Past Progressive with when / while',
-            type: 'grammar',
-            priority: 'high',
-            outcome: 'يربط الطالب بين حدث طويل كان مستمرًا في الماضي (was/were + V-ing) وحدث قصير قطعه (Simple Past) باستخدام while و when.',
-            rationale: 'من أهم القواعد التركيبية في الفصل الدراسي الأول وتتطلب وعيًا بزمني الجملة في آنٍ واحد.',
-            commonErrors: [
-              'وضع الماضي البسيط بعد while مباشرة بدل الماضي المستمر.',
-              'الخلط بين was للمفرد و were للجمع.',
-              'استخدام الماضي المستمر للحدث القصير المفاجئ (مثل وصول الرسالة أو هبوط الصاروخ).'
-            ],
-            diagnosticQ: {
-              q: 'While I ______ breakfast, a video message arrived on my phone.',
-              options: ['ate', 'was eating', 'were eating', 'eat'],
-              answer: 1,
-              explanation: 'تأتي while قبل الحدث الطويل المستمر، ومع الفاعل المفرد (I) نستخدم was eating.'
-            },
-            remedialActivity: 'خط الزمن المتقاطع: رسم سهم طويل مموج (was eating) يقطعه سهم عمودي قصير (arrived) لترسيخ القاعدة بصريًا.'
-            ,relatedSkills: ['S0_1', 'S4_3']
-          },
-          {
-            id: 'S4_2',
-            title: 'عبارات الوصل المحددة (who / which / that)',
-            enTitle: 'Restrictive Relative Clauses (who, which, that)',
-            type: 'grammar',
-            priority: 'high',
-            outcome: 'يستخدم الطالب (who / that) للتعريف بالأشخاص، و(which / that) للتعريف بالأشياء والحيوانات دون وضع فواصل.',
-            rationale: 'قاعدة أساسية في تعريف المهن (A firefighter is a person who...) وترد بكثرة في الاختبارات.',
-            commonErrors: [
-              'استخدام which للعاقل (The police officer which والصواب who أو that).',
-              'استخدام who لغير العاقل (The fire truck who والصواب which أو that).'
-            ],
-            diagnosticQ: {
-              q: 'My mom is a cybersecurity analyst ______ protects businesses from cyberattacks.',
-              options: ['which', 'who', 'where', 'when'],
-              answer: 1,
-              explanation: 'الاسم الموصوف (cybersecurity analyst) شخص عاقل، لذا نستخدم ضمير الوصل who (أو that).'
-            },
-            remedialActivity: 'بطاقات تعريف المهن: إكمال جمل تبدأ بـ (A/An [Profession] is someone who...).'
-            ,relatedSkills: ['S4_3', 'S1_2']
-          },
-          {
-            id: 'S4_3',
-            title: 'مفردات مهن المستقبل والفضاء وخدمات الطوارئ',
-            enTitle: 'Future Professions, Space & Emergency Services Vocabulary',
-            type: 'vocab',
-            priority: 'medium',
-            outcome: 'يميز الطالب المهن الحديثة (astronaut, robotics engineer, AI specialist, cybersecurity analyst) ومفردات الطوارئ (firefighter, ambulance, police officer).',
-            rationale: 'مفردات محورية ترتبط مباشرة بتمارين التعريف وضمائر الوصل.',
-            commonErrors: [
-              'الخلط بين الكلمات المركبة (firefighter, fire truck, fire station, police officer).'
-            ],
-            diagnosticQ: {
-              q: 'An ______ is a person who travels into space in a rocket.',
-              options: ['AI specialist', 'astronaut', 'firefighter', 'police officer'],
-              answer: 1,
-              explanation: 'الشخص الذي يسافر إلى الفضاء عبر الصاروخ هو رائد الفضاء (astronaut).'
-            },
-            remedialActivity: 'لعبة تركيب الكلمات المركبة (Compound Words ص 55): مطابقة نصفي الكلمة (web+site, fire+fighter, air+plane).'
-            ,relatedSkills: ['S4_2', 'S4_4']
-          },
-          {
-            id: 'S4_4',
-            title: 'الأمان الرقمي والربط بالرياضيات (Phishing & Ratios)',
-            enTitle: 'Cybersecurity Awareness & Math Ratios (CLIL)',
-            type: 'reading',
-            priority: 'quick',
-            outcome: 'يستوعب الطالب مفهوم التصيد الاحتيالي (Phishing) وأهمية كلمات المرور القوية، ويقرأ جداول النسب (Ratios) في تغير المهن.',
-            rationale: 'موضوعات تثقيفية وتكاملية (ص 54 و 56) تعزز الوعي الرقمي والفهم القرائي.',
-            commonErrors: [
-              'عدم التفريق بين معنى كلمة phishing (التصيد الإلكتروني) وكلمة fishing (صيد السمك).'
-            ],
-            diagnosticQ: {
-              q: 'What should you do if a strange message asks for your personal information?',
-              options: ['Click the link immediately', 'Delete it and do not click any links', 'Share your password', 'Send it to all friends'],
-              answer: 1,
-              explanation: 'وفق نص الأمان الرقمي ص 54، يجب حذف الرسالة المشبوهة وعدم النقر على أي روابط لحماية الهوية الرقمية.'
-            },
-            remedialActivity: 'قائمة فحص الأمان الرقمي: 3 قواعد ذهبية لحماية الحسابات يستنتجها الطالب من قصة رنا.'
-            ,relatedSkills: ['S4_3']
-          }
-        ]
+        id: 'G5', unit: 'U1', skillId: 'U1S2', pages: 'ص 17',
+        title: 'جمل الوصل المكانية (Where Clauses)',
+        enTitle: 'Where Clauses (is where / are where)',
+        formula: 'Singular Place + is where ...  |  Plural Places + are where ...  |  Is/Are + place + where ...?',
+        explanation: 'نستخدم (where) للربط بين المكان والحدث الذي يقع فيه. للمكان المفرد نستخدم (is where)، وللأماكن الجمع نستخدم (are where)، ويمكن استخدام الإشارة (That’s where).',
+        examples: [
+          { en: 'The desert is where camels live.', ar: 'الصحراء هي المكان الذي تعيش فيه الجمال.' },
+          { en: 'Are those the trees where the monkeys play?', ar: 'هل تلك هي الأشجار التي تلعب فيها القرود؟' },
+          { en: 'That’s where the birds lay their eggs.', ar: 'ذلك هو المكان الذي تضع فيه الطيور بيضها.' }
+        ],
+        warning: 'تأكد من مطابقة (is) للمفرد و(are) للجمع قبل كلمة where.'
+      },
+      {
+        id: 'G6', unit: 'U2', skillId: 'U2S1', pages: 'ص 24–25',
+        title: 'الجمل الشرطية الصفرية والأولى',
+        enTitle: 'Zero Conditional vs. First Conditional',
+        formula: 'Zero: If + Present, Present  |  First: If + Present, will / won’t + V1',
+        explanation: 'الشرطية الصفرية تعبر عن الحقائق العلمية والعامة الدائمة، أما الشرطية الأولى فتعبر عن نتيجة مستقبلية محددة ومحتملة الحدوث.',
+        examples: [
+          { en: 'If patients rest well, they get better quickly.', ar: 'إذا استراح المرضى جيدًا، يتحسنون بسرعة (حقيقة عامة).' },
+          { en: 'If you go to the hospital, they will give you an X-ray.', ar: 'إذا ذهبت للمستشفى، سيجرون لك أشعة سينية (مستقبل).' }
+        ],
+        table: {
+          headers: ['النوع', 'الاستخدام', 'تركيب جملة النتيجة'],
+          rows: [
+            ['Zero Conditional', 'حقائق وعادات دائمة', 'Present Simple (get / live)'],
+            ['First Conditional', 'نتيجة مستقبلية محتملة', 'will / won’t + V1 (will give)']
+          ]
+        },
+        warning: 'ممنوع وضع (will) في جملة (If) مباشرة؛ بعد If يأتي المضارع البسيط دائمًا.'
+      },
+      {
+        id: 'G7', unit: 'U2', skillId: 'U2S2', pages: 'ص 29',
+        title: 'المعدود وغير المعدود (a few / a little)',
+        enTitle: 'Countable & Uncountable Nouns',
+        formula: 'a few + Plural Countable Nouns  |  a little + Uncountable Nouns',
+        explanation: 'نستخدم (a few) للدلالة على عدد قليل من الأسماء المعدودة الجمع، ونستخدم (a little) للدلالة على كمية قليلة من الأسماء غير المعدودة (السوائل والمساحيق).',
+        examples: [
+          { en: 'Why don’t we add a few olives and a few strawberries?', ar: 'لمَ لا نضيف القليل من الزيتون والفراولة؟' },
+          { en: 'Add a little salt, a little milk, and a little jam.', ar: 'أضف القليل من الملح والحليب والمربى.' }
+        ],
+        table: {
+          headers: ['a few (معدود جمع)', 'a little (غير معدود)'],
+          rows: [
+            ['olives, bananas', 'cereal, salt'],
+            ['strawberries, eggs', 'milk, jam, pepper, honey']
+          ]
+        },
+        warning: 'كلمة (cereal) و(bread) و(jam) غير معدودة في الإنجليزية وتأخذ (a little).'
+      },
+      {
+        id: 'G8', unit: 'U2', skillId: 'U2S3', pages: 'ص 31',
+        title: 'عائلات الكلمات (Word Families)',
+        enTitle: 'Word Families',
+        formula: 'Root Word → Related Noun / Adjective / Verb',
+        explanation: 'عائلة الكلمة هي مجموعة كلمات تشترك في نفس الجذر وتتغير لاحقتها حسب وظيفتها في الجملة (فعل، اسم، صفة).',
+        examples: [
+          { en: 'taste → tasty  |  cook → cooking', ar: 'يتذوق ← لذيذ | يطبخ ← الطبخ' },
+          { en: 'vegetable → vegetarian  |  write → writer', ar: 'خضار ← نباتي | يكتب ← كاتب' },
+          { en: 'help → helpful  |  wait → waiter', ar: 'يساعد ← متعاون | ينتظر ← نادل' }
+        ],
+        warning: 'انتبه للفرق بين (waiter نادل) و(writer كاتب) في الإملاء والمعنى.'
+      },
+      {
+        id: 'G9', unit: 'U3', skillId: 'U3S1', pages: 'ص 36–37',
+        title: 'المضارع التام مع (How long / for / since)',
+        enTitle: 'Present Perfect: How long, for & since',
+        formula: 'How long + have/has + Subject + V3?  |  Subject + have/has + V3 + for / since ...',
+        explanation: 'نسأل بـ (How long) عن طول مدة نشاط بدأ في الماضي وما زال مستمرًا حتى الآن. ونفرق بدقة بين (for) لطول المدة المحسوبة و(since) لنقطة بداية الزمن.',
+        examples: [
+          { en: 'How long have you played the drums? I have played for six years.', ar: 'منذ متى وأنت تعزف الطبول؟ أعزف منذ ست سنوات.' },
+          { en: 'She has been interested in music since she was a baby.', ar: 'هي مهتمة بالموسيقى منذ أن كانت طفلة رضيعة.' }
+        ],
+        table: {
+          headers: ['for (طول المدة / كم؟)', 'since (نقطة البداية / متى بدأ؟)'],
+          rows: [
+            ['for six years / for three weeks', 'since February / since 2010'],
+            ['for 1.5 hours / for ten years', 'since last week / since I was 7']
+          ]
+        },
+        warning: 'لا تستخدم (since) مع الأرقام التي تدل على مدة (مثل 3 years)؛ استخدم (for).'
+      },
+      {
+        id: 'G10', unit: 'U3', skillId: 'U3S2', pages: 'ص 41',
+        title: 'المضارع التام (never/ever) مقابل الماضي مع (just)',
+        enTitle: 'Present Perfect (never/ever) vs. Past with (just)',
+        formula: 'have/has + never + V3  |  Have you ever + V3?  |  Subject + just + V2 (Past)',
+        explanation: 'نستخدم المضارع التام للتجارب المتكررة أو التي لم تحدث أبدًا (never) وللسؤال عن الخبرة (ever). أما (just) مع الماضي البسيط فتُستخدم لحدث انتهى للتو قبل لحظات.',
+        examples: [
+          { en: 'I have visited the pyramids every summer for ten years.', ar: 'أزور الأهرامات كل صيف منذ عشر سنوات.' },
+          { en: 'I have never been there!', ar: 'لم أزر ذلك المكان أبدًا!' },
+          { en: 'I just returned from a trip this morning!', ar: 'لقد عدت للتو من رحلة هذا الصباح!' }
+        ],
+        warning: 'تقع كلمة (never) دائمًا بين (have/has) والتصريف الثالث (V3).'
+      },
+      {
+        id: 'G11', unit: 'U3', skillId: 'U3S3', pages: 'ص 43',
+        title: 'اشتقاق الأسماء باللاحقة (-ion)',
+        enTitle: 'Noun Suffix (-ion)',
+        formula: 'Verb (Action) + -ion / -ation → Noun (Thing)',
+        explanation: 'نحوّل كثيرًا من الأفعال إلى أسماء بإضافة اللاحقة (-ion) مع حذف حرف (e) الصامت في نهاية الفعل إن وُجد.',
+        examples: [
+          { en: 'invite → invitation  |  collect → collection', ar: 'يدعو ← دعوة | يجمع ← مجموعة' },
+          { en: 'correct → correction  |  invent → invention', ar: 'يصحح ← تصحيح | يخترع ← اختراع' },
+          { en: 'educate → education  |  react → reaction  |  reflect → reflection', ar: 'يعلم ← تعليم | يتفاعل ← رد فعل | يعكس ← انعكاس' }
+        ],
+        warning: 'احذف حرف (e) في نهاية (educate / invite) قبل إضافة اللاحقة.'
+      },
+      {
+        id: 'G12', unit: 'U4', skillId: 'U4S1', pages: 'ص 48–49',
+        title: 'الماضي البسيط والماضي المستمر (when / while)',
+        enTitle: 'Simple Past & Past Progressive',
+        formula: 'While + was/were + V-ing, Simple Past  |  was/were + V-ing + when + Simple Past',
+        explanation: 'نربط بين حدث طويل كان مستمرًا في الماضي (was/were + V-ing) وحدث قصير مفاجئ قطعه (ماضي بسيط). القاعدة الذهبية: (while) يتبعها دائمًا الماضي المستمر، و(when) يتبعها غالبًا الماضي البسيط.',
+        examples: [
+          { en: 'They were traveling by rocket when we recorded a video message.', ar: 'كانوا يسافرون بالصاروخ عندما سجلنا رسالة فيديو.' },
+          { en: 'While I was eating breakfast, a video message arrived.', ar: 'بينما كنت أتناول الإفطار، وصلت رسالة فيديو.' }
+        ],
+        warning: 'مع الجمع (they/we/you) نستخدم (were)، ومع المفرد (I/he/she/it) نستخدم (was).'
+      },
+      {
+        id: 'G13', unit: 'U4', skillId: 'U4S2', pages: 'ص 53',
+        title: 'جمل الوصل المحدِّدة (who / which / that)',
+        enTitle: 'Restrictive Relative Clauses',
+        formula: 'People: who / that  |  Things & Animals: which / that  (No commas!)',
+        explanation: 'نستخدم جمل الوصل المحدِّدة لتوضيح من هو الشخص أو ما هو الشيء الذي نتحدث عنه بدقة. نستخدم (who أو that) للأشخاص العاقلين، و(which أو that) للأشياء والحيوانات.',
+        examples: [
+          { en: 'The firefighter who we saw was friendly.', ar: 'رجل الإطفاء الذي رأيناه كان ودودًا.' },
+          { en: 'The fire truck which was parked outside didn’t move.', ar: 'شاحنة الإطفاء التي كانت متوقفة بالخارج لم تتحرك.' }
+        ],
+        warning: 'لا نستخدم الفواصل (,) في جمل الوصل المحدِّدة، ولا نستخدم (which) للأشخاص.'
+      },
+      {
+        id: 'G14', unit: 'U4', skillId: 'U4S3', pages: 'ص 55',
+        title: 'الكلمات المركبة (Compound Words)',
+        enTitle: 'Compound Words',
+        formula: 'Word 1 + Word 2 = New Meaning',
+        explanation: 'تتكون الكلمة المركبة من دمج كلمتين معًا لتكوين معنى جديد مرتبط بمهن المستقبل والتقنية والطوارئ.',
+        examples: [
+          { en: 'web + site = website  |  air + plane = airplane', ar: 'موقع إلكتروني | طائرة' },
+          { en: 'police + officer = police officer  |  fire + fighter = firefighter', ar: 'ضابط شرطة | رجل إطفاء' },
+          { en: 'cell + phone = cell phone  |  video + message = video message  |  pass + word = password  |  cyber + attack = cyberattack', ar: 'هاتف محمول | رسالة فيديو | كلمة مرور | هجوم إلكتروني' }
+        ],
+        warning: 'بعض الكلمات المركبة تُكتب متصلة (website, password) وبعضها منفصلة بمسافة (fire truck, cell phone).'
       }
     ];
 
-    // 3. خطة المراجعة الصفية الموزعة على 3 أسابيع (15 حصة)
-    const DEFAULT_REVISION_PLAN = [
-      {
-        week: 1,
-        title: 'الأسبوع الأول: التأسيس النحوي والمبني للمجهول والشرطية',
-        focus: 'التركيز على المهارات ذات الأولوية المرتفعة في (Welcome + Unit 1 + Unit 2)',
-        sessions: [
-          { id: 'W1D1', day: 'الأحد (الحصة 1)', topic: 'مراجعة الأزمنة الأساسية (Simple vs Progressive) والمقارنة', skillRef: 'S0_1', done: false },
-          { id: 'W1D2', day: 'الإثنين (الحصة 2)', topic: 'المبني للمجهول في المضارع البسيط (Present Simple Passive)', skillRef: 'S1_1', done: false },
-          { id: 'W1D3', day: 'الثلاثاء (الحصة 3)', topic: 'مفردات الكائنات الحية والبيئات + جمل (Where clauses)', skillRef: 'S1_2', done: false },
-          { id: 'W1D4', day: 'الأربعاء (الحصة 4)', topic: 'الجمل الشرطية الصفرية والأولى (Zero & First Conditional)', skillRef: 'S2_1', done: false },
-          { id: 'W1D5', day: 'الخميس (الحصة 5)', topic: 'محددات الكمية (a few / a little) ومفردات الصحة والغذاء', skillRef: 'S2_2', done: false }
-        ]
-      },
-      {
-        week: 2,
-        title: 'الأسبوع الثاني: المضارع التام والماضي المستمر وضمائر الوصل',
-        focus: 'إتقان التراكيب الزمنية والوصل في (Unit 3 + Unit 4)',
-        sessions: [
-          { id: 'W2D1', day: 'الأحد (الحصة 6)', topic: 'المضارع التام للسؤال عن المدة (How long / for / since)', skillRef: 'S3_1', done: false },
-          { id: 'W2D2', day: 'الإثنين (الحصة 7)', topic: 'المضارع التام مع (just / never) والاشتقاق الصرفي (-ion)', skillRef: 'S3_2', done: false },
-          { id: 'W2D3', day: 'الثلاثاء (الحصة 8)', topic: 'الربط بين الماضي البسيط والماضي المستمر (when / while)', skillRef: 'S4_1', done: false },
-          { id: 'W2D4', day: 'الأربعاء (الحصة 9)', topic: 'عبارات الوصل المحددة (who / which / that) وتعريف المهن', skillRef: 'S4_2', done: false },
-          { id: 'W2D5', day: 'الخميس (الحصة 10)', topic: 'مفردات مهن المستقبل والطوارئ والكلمات المركبة', skillRef: 'S4_3', done: false }
-        ]
-      },
-      {
-        week: 3,
-        title: 'الأسبوع الثالث: المراجعة السريعة والتكامل والتقويم البعدي',
-        focus: 'استيعاب المقروء، معالجة الفجوات، وقياس الإتقان النهائي',
-        sessions: [
-          { id: 'W3D1', day: 'الأحد (الحصة 11)', topic: 'مراجعة سريعة: الاستيعاب القرائي (البيئات العلمية وأطباق العالم)', skillRef: 'S1_4', done: false },
-          { id: 'W3D2', day: 'الإثنين (الحصة 12)', topic: 'مراجعة سريعة: الأمان الرقمي (Phishing) ونسب المهن (Ratios)', skillRef: 'S4_4', done: false },
-          { id: 'W3D3', day: 'الثلاثاء (الحصة 13)', topic: 'ورشة علاجية لأكثر الأخطاء شيوعًا لدى طلاب الصف', skillRef: 'S2_1', done: false },
-          { id: 'W3D4', day: 'الأربعاء (الحصة 14)', topic: 'تطبيق التقويم البعدي الشامل ومحاكاة الاختبار النهائي', skillRef: 'S3_1', done: false },
-          { id: 'W3D5', day: 'الخميس (الحصة 15)', topic: 'تحليل نتائج الإتقان النهائية وتقديم التغذية الراجعة الفردية', skillRef: 'S4_1', done: false }
-        ]
-      }
+    // =========================================================
+    // قاموس المفردات التفاعلي المترجم (جميع مفردات Top Goal 3)
+    // =========================================================
+    const VOCAB_BANK = [
+      // Welcome
+      { unit: 'W', en: 'cookie', ar: 'كعكة / بسكويت' }, { unit: 'W', en: 'gate', ar: 'بوابة' },
+      { unit: 'W', en: 'helmet', ar: 'خوذة' }, { unit: 'W', en: 'journalist', ar: 'صحفي' },
+      { unit: 'W', en: 'storyboard', ar: 'لوحة قصصية' }, { unit: 'W', en: 'taxi', ar: 'سيارة أجرة' },
+      { unit: 'W', en: 'tie', ar: 'ربطة عنق' }, { unit: 'W', en: 'glass', ar: 'كوب زجاجي' },
+      { unit: 'W', en: 'agree', ar: 'يوافق' }, { unit: 'W', en: 'at the moment', ar: 'في هذه اللحظة' },
+      { unit: 'W', en: 'last name', ar: 'اسم العائلة' }, { unit: 'W', en: 'No problem!', ar: 'لا مشكلة!' },
+      { unit: 'W', en: 'Go away!', ar: 'ابتعد!' }, { unit: 'W', en: 'In a minute', ar: 'بعد دقيقة' },
+      { unit: 'W', en: 'If you want!', ar: 'إذا أردت!' },
+      // Unit 1: Living Things
+      { unit: 'U1', en: 'butterfly', ar: 'فراشة' }, { unit: 'U1', en: 'wing', ar: 'جناح' },
+      { unit: 'U1', en: 'heavy', ar: 'ثقيل' }, { unit: 'U1', en: 'beetle', ar: 'خنفساء' },
+      { unit: 'U1', en: 'insects', ar: 'حشرات' }, { unit: 'U1', en: 'look like', ar: 'يشبه' },
+      { unit: 'U1', en: 'dinosaurs', ar: 'ديناصورات' }, { unit: 'U1', en: 'extinct', ar: 'منقرض' },
+      { unit: 'U1', en: 'tortoise', ar: 'سلحفاة برية' }, { unit: 'U1', en: 'creatures', ar: 'مخلوقات' },
+      { unit: 'U1', en: 'furry', ar: 'مغطى بالفرو' }, { unit: 'U1', en: 'wild', ar: 'بري / البرية' },
+      { unit: 'U1', en: 'eagle', ar: 'نسر' }, { unit: 'U1', en: 'nest', ar: 'عش' },
+      { unit: 'U1', en: 'look after', ar: 'يعتني بـ' }, { unit: 'U1', en: 'fur', ar: 'فرو' },
+      { unit: 'U1', en: 'octopus', ar: 'أخطبوط' }, { unit: 'U1', en: 'pond', ar: 'بركة ماء' },
+      { unit: 'U1', en: 'swan', ar: 'بجعة' }, { unit: 'U1', en: 'camel', ar: 'جمل' },
+      { unit: 'U1', en: 'desert', ar: 'صحراء' }, { unit: 'U1', en: 'long journeys', ar: 'رحلات طويلة' },
+      { unit: 'U1', en: 'zoologist', ar: 'عالم حيوان' }, { unit: 'U1', en: 'conservation center', ar: 'مركز حماية الحيوانات' },
+      { unit: 'U1', en: 'traits', ar: 'صفات / سمات' }, { unit: 'U1', en: 'hump', ar: 'سنام' },
+      { unit: 'U1', en: 'survive', ar: 'يبقى حيًا' }, { unit: 'U1', en: 'chameleon', ar: 'حرباء' },
+      // Unit 2: Lifestyles
+      { unit: 'U2', en: 'knee', ar: 'ركبة' }, { unit: 'U2', en: 'finger', ar: 'إصبع اليد' },
+      { unit: 'U2', en: 'elbow', ar: 'مرفق / كوع' }, { unit: 'U2', en: 'hand', ar: 'يد' },
+      { unit: 'U2', en: 'toe', ar: 'إصبع القدم' }, { unit: 'U2', en: 'soap', ar: 'صابون' },
+      { unit: 'U2', en: 'pharmacy', ar: 'صيدلية' }, { unit: 'U2', en: 'medicine', ar: 'دواء' },
+      { unit: 'U2', en: 'bandage', ar: 'ضمادة' }, { unit: 'U2', en: 'knife', ar: 'سكين' },
+      { unit: 'U2', en: 'sore', ar: 'مؤلم / ملتهب' }, { unit: 'U2', en: 'broken', ar: 'مكسور' },
+      { unit: 'U2', en: 'fall over', ar: 'يسقط' }, { unit: 'U2', en: 'burn', ar: 'يحرق' },
+      { unit: 'U2', en: 'break', ar: 'يكسر' }, { unit: 'U2', en: 'X-ray', ar: 'أشعة سينية' },
+      { unit: 'U2', en: 'nutritionist', ar: 'أخصائي تغذية' }, { unit: 'U2', en: 'pepper', ar: 'فلفل' },
+      { unit: 'U2', en: 'salt', ar: 'ملح' }, { unit: 'U2', en: 'pizza', ar: 'بيتزا' },
+      { unit: 'U2', en: 'cereal', ar: 'حبوب الإفطار' }, { unit: 'U2', en: 'bread', ar: 'خبز' },
+      { unit: 'U2', en: 'spoon', ar: 'ملعقة' }, { unit: 'U2', en: 'fork', ar: 'شوكة' },
+      { unit: 'U2', en: 'jam', ar: 'مربى' }, { unit: 'U2', en: 'olives', ar: 'زيتون' },
+      { unit: 'U2', en: 'eggs', ar: 'بيض' }, { unit: 'U2', en: 'strawberries', ar: 'فراولة' },
+      { unit: 'U2', en: 'milk', ar: 'حليب' }, { unit: 'U2', en: 'ingredients', ar: 'مكونات' },
+      // Unit 3: Interests
+      { unit: 'U3', en: 'bored', ar: 'يشعر بالملل' }, { unit: 'U3', en: 'instrument', ar: 'آلة موسيقية' },
+      { unit: 'U3', en: 'drums', ar: 'طبول' }, { unit: 'U3', en: 'violin', ar: 'كمان' },
+      { unit: 'U3', en: 'oud', ar: 'عود' }, { unit: 'U3', en: 'classical', ar: 'كلاسيكي' },
+      { unit: 'U3', en: 'traditional', ar: 'تراثي / تقليدي' }, { unit: 'U3', en: 'jazz', ar: 'موسيقى الجاز' },
+      { unit: 'U3', en: 'concert', ar: 'حفل موسيقي' }, { unit: 'U3', en: 'festival', ar: 'مهرجان' },
+      { unit: 'U3', en: 'member', ar: 'عضو' }, { unit: 'U3', en: 'invitation', ar: 'دعوة' },
+      { unit: 'U3', en: 'prize', ar: 'جائزة' }, { unit: 'U3', en: 'tune', ar: 'لحن' },
+      { unit: 'U3', en: 'musician', ar: 'موسيقي' }, { unit: 'U3', en: 'magazines', ar: 'مجلات' },
+      { unit: 'U3', en: 'pyramids', ar: 'أهرامات' }, { unit: 'U3', en: 'science experiments', ar: 'تجارب علمية' },
+      { unit: 'U3', en: 'chess', ar: 'شطرنج' }, { unit: 'U3', en: 'poetry', ar: 'شعر' },
+      { unit: 'U3', en: 'puzzles', ar: 'ألغاز' }, { unit: 'U3', en: 'coins', ar: 'عملات معدنية' },
+      { unit: 'U3', en: 'stamps', ar: 'طوابع' }, { unit: 'U3', en: 'midnight', ar: 'منتصف الليل (12 ص)' },
+      { unit: 'U3', en: 'midday', ar: 'منتصف النهار (12 م)' },
+      // Unit 4: Professions
+      { unit: 'U4', en: 'AI specialist', ar: 'أخصائي ذكاء اصطناعي' }, { unit: 'U4', en: 'robotics engineer', ar: 'مهندس روبوتات' },
+      { unit: 'U4', en: 'cybersecurity analyst', ar: 'محلل أمن سيبراني' }, { unit: 'U4', en: 'astronaut', ar: 'رائد فضاء' },
+      { unit: 'U4', en: 'space', ar: 'الفضاء' }, { unit: 'U4', en: 'planet', ar: 'كوكب' },
+      { unit: 'U4', en: 'Earth', ar: 'الأرض' }, { unit: 'U4', en: 'rocket', ar: 'صاروخ' },
+      { unit: 'U4', en: 'satellite', ar: 'قمر صناعي' }, { unit: 'U4', en: 'video message', ar: 'رسالة فيديو' },
+      { unit: 'U4', en: 'fire', ar: 'حريق' }, { unit: 'U4', en: 'business', ar: 'عمل تجاري / متجر' },
+      { unit: 'U4', en: 'fire station', ar: 'محطة إطفاء' }, { unit: 'U4', en: 'police station', ar: 'مركز شرطة' },
+      { unit: 'U4', en: 'missing', ar: 'مفقود' }, { unit: 'U4', en: 'firefighter', ar: 'رجل إطفاء' },
+      { unit: 'U4', en: 'ambulance', ar: 'سيارة إسعاف' }, { unit: 'U4', en: 'police officer', ar: 'ضابط شرطة' },
+      { unit: 'U4', en: 'fire truck', ar: 'شاحنة إطفاء' }, { unit: 'U4', en: 'phishing attack', ar: 'تصيّد احتيالي' },
+      { unit: 'U4', en: 'password', ar: 'كلمة مرور' }, { unit: 'U4', en: 'hacked', ar: 'مخترَق' },
+      { unit: 'U4', en: 'ratio', ar: 'نسبة' }
     ];
 
-    // 4. بنك الأسئلة التشخيصية والتدريبات التكيفية الإضافية
-    const ADAPTIVE_BANK = {
-      'S0_1': [
-        { q: 'My friend Nasir usually ______ to school by bus, but today he is walking.', options: ['get', 'gets', 'getting', 'is get'], answer: 1, exp: 'usually تدل على العادة المتكررة في المضارع البسيط مع المفرد الغائب.' },
-        { q: 'Nova has the ______ hair in the group.', options: ['long', 'longer', 'longest', 'most long'], answer: 2, exp: 'وجود the قبل الفراغ يدل على صيغة التفضيل العليا (longest).' }
-      ],
-      'S1_1': [
-        { q: 'Dinosaur bones ______ by scientists around the world.', options: ['study', 'is studied', 'are studied', 'studying'], answer: 2, exp: 'عظام الديناصورات (bones) جمع، والجملة مبنية للمجهول في المضارع: are studied.' },
-        { q: 'The Arabian leopard ______ by the law in Saudi Arabia.', options: ['protects', 'is protected', 'are protected', 'protect'], answer: 1, exp: 'النمر العربي مفرد، والفعل مبني للمجهول: is protected.' }
-      ],
-      'S1_2': [
-        { q: 'A conservation center is the place ______ endangered animals are protected.', options: ['who', 'which', 'where', 'when'], answer: 2, exp: 'نستخدم where للإشارة إلى المكان وما يحدث بداخله.' }
-      ],
-      'S2_1': [
-        { q: 'If patients ______ well, they get better quickly. (General fact)', options: ['rest', 'will rest', 'rested', 'resting'], answer: 0, exp: 'هذه حقيقة طبية عامة (Zero Conditional) لذا نستخدم المضارع البسيط في الجزأين.' },
-        { q: 'If we don’t leave now, we ______ the football match.', options: ['miss', 'will miss', 'missed', 'missing'], answer: 1, exp: 'نتيجة مستقبلية محددة (First Conditional): will miss.' }
-      ],
-      'S2_2': [
-        { q: 'I like to eat cereal with ______ milk and ______ strawberries for breakfast.', options: ['a few / a little', 'a little / a few', 'a few / a few', 'a little / a little'], answer: 1, exp: 'الحليب (milk) غير معدود يأخذ a little، والفراولة (strawberries) معدود جمع يأخذ a few.' },
-        { q: 'Can you add ______ honey to my tea, please?', options: ['a few', 'a little', 'many', 'two'], answer: 1, exp: 'العسل (honey) اسم غير معدود يأخذ a little.' }
-      ],
-      'S3_1': [
-        { q: 'How long ______ you played the drums?', options: ['has', 'have', 'did', 'are'], answer: 1, exp: 'في المضارع التام نستخدم have مع الضمير you متبوعًا بالتصريف الثالث played.' },
-        { q: 'Victor has played the violin ______ he was three years old.', options: ['for', 'since', 'just', 'never'], answer: 1, exp: 'الجملة (he was three years old) تمثل نقطة البداية الزمنية فنستخدم since.' }
-      ],
-      'S3_2': [
-        { q: 'Turn the verb "invent" into a noun using (-ion):', options: ['inventing', 'invention', 'invented', 'inventor'], answer: 1, exp: 'بإضافة اللاحقة -ion يصبح الفعل invent اسمًا: invention.' }
-      ],
-      'S4_1': [
-        { q: 'They ______ in space when we recorded a video message.', options: ['traveled', 'was traveling', 'were traveling', 'travel'], answer: 2, exp: 'الفاعل جمع (They) والحدث كان مستمرًا في الماضي عندما قطعه حدث آخر: were traveling.' },
-        { q: 'The robotics engineer tested the software while the robot ______.', options: ['worked', 'was working', 'were working', 'works'], answer: 1, exp: 'بعد while يأتي الماضي المستمر، والروبوت مفرد فيأخذ was working.' }
-      ],
-      'S4_2': [
-        { q: 'The fire truck ______ was parked outside didn’t move all day.', options: ['who', 'which', 'where', 'whose'], answer: 1, exp: 'شاحنة الإطفاء (fire truck) غير عاقل فنستخدم which أو that.' },
-        { q: 'The police officer ______ found the missing rabbit was very friendly.', options: ['which', 'who', 'where', 'what'], answer: 1, exp: 'ضابط الشرطة (police officer) شخص عاقل فنستخدم who أو that.' }
-      ]
+    // =========================================================
+    // مكتبة فيديوهات شرح المنهج (روابط يوتيوب حقيقية وموثوقة)
+    // =========================================================
+    const DEFAULT_VIDEOS = [
+      { id: 'V1', unit: 'W', title: 'شرح وحدة Welcome كاملة — Top Goal 3', url: 'https://www.youtube.com/watch?v=RXvjySF28X0' },
+      { id: 'V2', unit: 'W', title: 'نماذج مراجعة وحدة Welcome للصف السادس الابتدائي', url: 'https://www.youtube.com/watch?v=vBCH-oTNEFo' },
+      { id: 'V3', unit: 'U1', title: 'شرح قاعدة المبني للمجهول Passive Voice (ص 12–13) — دليلك قبل الاختبار', url: 'https://www.youtube.com/watch?v=GWlZoHj4eKA' },
+      { id: 'V4', unit: 'U1', title: 'شرح مبسط لقاعدة Passive Voice الوحدة الأولى — تعلم مع نور سليمان', url: 'https://www.youtube.com/watch?v=kvDaRHZdOXw' },
+      { id: 'V5', unit: 'U1', title: 'شرح مفردات الوحدة الأولى Vocabulary وحل النشاط', url: 'https://www.youtube.com/watch?v=Vn8RN_f6l4Q' },
+      { id: 'V6', unit: 'U1', title: 'شرح الوحدة الأولى Living Things كاملة', url: 'https://www.youtube.com/watch?v=V6YfKBAGMWQ' },
+      { id: 'V7', unit: 'U2', title: 'شرح قاعدة الجمل الشرطية Zero & First Conditional (ص 24)', url: 'https://www.youtube.com/watch?v=7hUjTR3FsQI' },
+      { id: 'V8', unit: 'U2', title: 'شرح قواعد الوحدة الثانية Grammar مع حل النشاط', url: 'https://www.youtube.com/watch?v=k5J2tmQYQCI' },
+      { id: 'V9', unit: 'U2', title: 'شرح الوحدة الثانية Lifestyles كاملة', url: 'https://www.youtube.com/watch?v=vcG86Rssdfs' },
+      { id: 'V10', unit: 'U3', title: 'شرح قواعد الوحدة الثالثة Grammar (How long / for / since)', url: 'https://www.youtube.com/watch?v=RTxFts_Bfwg' },
+      { id: 'V11', unit: 'U3', title: 'شرح قواعد الوحدة الثالثة Grammar (Present Perfect: just / never)', url: 'https://www.youtube.com/watch?v=D2HIMhrtg5w' },
+      { id: 'V12', unit: 'U3', title: 'شرح الوحدة الثالثة Interests كاملة (المفردات والقواعد)', url: 'https://www.youtube.com/watch?v=Iv24UFi2CCY' },
+      { id: 'V13', unit: 'U3', title: 'شرح مفردات الوحدة الثالثة Interests وحل النشاط', url: 'https://www.youtube.com/watch?v=qFm-vjtaRIg' },
+      { id: 'V14', unit: 'U4', title: 'شرح قاعدة الماضي البسيط والمستمر (ص 48) — Unit 4 Grammar', url: 'https://www.youtube.com/watch?v=TK1athAmLtg' },
+      { id: 'V15', unit: 'U4', title: 'شرح ضمائر الوصل who / which / that — الدرس السادس Grammar', url: 'https://www.youtube.com/watch?v=VAsWrzCSz-w' },
+      { id: 'V16', unit: 'U4', title: 'شرح مفردات الوحدة الرابعة Professions (ص 46–47)', url: 'https://www.youtube.com/watch?v=kzSqFnnvJ8Q' },
+      { id: 'V17', unit: 'U4', title: 'مراجعة الوحدة الرابعة Integrated Learning & Unit Review', url: 'https://www.youtube.com/watch?v=ZiUNHQ8HFMc' }
+    ];
+// ... existing code ...
+      activePrePostClass: '6/أ',
+      studentRecords: [],
+      vocabMastered: {},
+      videos: JSON.parse(JSON.stringify(DEFAULT_VIDEOS))
     };
 
-    // 5. حالة التطبيق (Application State) المحفوظة في localStorage
-    let appState = {
-      config: { ...DEFAULT_CONFIG },
-      mode: 'teacher', // 'teacher' | 'student'
-      teacherTab: 'map', // 'map' | 'plan' | 'analytics' | 'sources'
-      studentTab: 'diagnostic', // 'diagnostic' | 'adaptive' | 'myplan'
-      studentName: '',
-      skillMastery: {}, // { skillId: percentage (0..100) }
-      diagnosticAnswers: {}, // { skillId: selectedOptionIndex }
-      diagnosticSubmitted: false,
-      revisionPlan: JSON.parse(JSON.stringify(DEFAULT_REVISION_PLAN)),
-      unitAnalytics: {
-        U0: { pre: 55, post: 85 },
-        U1: { pre: 48, post: 82 },
-        U2: { pre: 52, post: 88 },
-        U3: { pre: 45, post: 80 },
-        U4: { pre: 50, post: 86 }
-      }
-    };
-
-    const STORAGE_KEY = 'HS_EDU_MASTERY_MAP_TG3_V1';
-
-    // تحميل الحالة من المتصفح
-    function loadState() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          appState = {
-            ...appState,
+    let currentView = 'student'; // 'student' | 'teacher'
+    let teacherUnlocked = false;
+    let studyFilterUnit = 'all';
+    let studyFilterSection = 'all';
+// ... existing code ...
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            ...state,
             ...parsed,
-            config: { ...DEFAULT_CONFIG, ...(parsed.config || {}) }
+            config: { ...DEFAULT_CONFIG, ...(parsed.config || {}) },
+            studentProfile: { name: '', cls: '6/أ', ...(parsed.studentProfile || {}) },
+            vocabMastered: parsed.vocabMastered || {},
+            videos: (parsed.videos && parsed.videos.length) ? parsed.videos : JSON.parse(JSON.stringify(DEFAULT_VIDEOS))
           };
         }
-      } catch (e) {
-        console.error('Error loading state:', e);
-      }
-    }
-
-    // حفظ الحالة في المتصفح
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-        updateGlobalMasteryUI();
-      } catch (e) {
-        console.error('Error saving state:', e);
-      }
-    }
-
-    // عرض إشعار لطيف بدون alert()
-    function showToast(message, type = 'success') {
-      const container = document.getElementById('toast-container');
-      const toast = document.createElement('div');
-      const colors = {
-        success: 'bg-navy-900 text-white border-emerald-500',
-        info: 'bg-navy-800 text-white border-skyedu-500',
-        warning: 'bg-amber-600 text-white border-amber-300'
-      };
-      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-xl border-r-4 text-xs sm:text-sm font-bold flex items-center gap-2.5 transition-all duration-300 transform translate-y-2 opacity-0 ${colors[type] || colors.success}`;
-      toast.innerHTML = `<span>${message}</span>`;
-      container.appendChild(toast);
-      requestAnimationFrame(() => {
-        toast.classList.remove('translate-y-2', 'opacity-0');
+        teacherUnlocked = sessionStorage.getItem(SESSION_UNLOCK_KEY) === 'true';
+// ... existing code ...
+    // =========================================================
+    // واجهة الطالب: التبويبات والخريطة
+    // =========================================================
+    function switchStudentTab(tab) {
+      ['map', 'study', 'diagnostic', 'adaptive', 'plan'].forEach(t => {
+        const p = document.getElementById(`s-panel-${t}`);
+        const b = document.getElementById(`s-tab-${t}`);
+        if (!p || !b) return;
+        const extraCol = t === 'plan' ? ' col-span-2 sm:col-span-1' : '';
+        if (t === tab) {
+          p.classList.remove('hidden');
+          b.className = `s-tab-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-navy-800 text-white shadow-sm transition flex items-center justify-center gap-1.5${extraCol}`;
+        } else {
+          p.classList.add('hidden');
+          b.className = `s-tab-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 hover:bg-slate-100 transition flex items-center justify-center gap-1.5${extraCol}`;
+        }
       });
-      setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-2');
-        setTimeout(() => toast.remove(), 300);
-      }, 3200);
+      if (tab === 'map') renderStudentMap();
+      if (tab === 'study') renderStudyHub();
+      if (tab === 'diagnostic') renderDiagnosticTest();
+      if (tab === 'adaptive') generateAdaptiveSession();
+      if (tab === 'plan') renderStudentPersonalPlan();
+    }
+// ... existing code ...
+              <div id="qs-fb-${i}" class="hidden text-xs font-bold p-2 rounded-lg"></div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 flex justify-end">
+          <button onclick="goToStudyForUnit('${s.unit}')" class="bg-skyEdu-600 hover:bg-skyEdu-500 text-white text-xs sm:text-sm font-extrabold px-4 py-2.5 rounded-xl shadow-sm transition">
+            الانتقال للشرح المفصل والفيديو ←
+          </button>
+        </div>
+      `;
+      openModal('study-modal');
     }
 
-    // مساعدات النوافذ المنبثقة
-    function openModal(id) {
-      if (id === 'share-modal') {
-        const payload = btoa(unescape(encodeURIComponent(JSON.stringify({
-          config: appState.config,
-          studentName: appState.studentName,
-          skillMastery: appState.skillMastery,
-          unitAnalytics: appState.unitAnalytics
-        }))));
-        document.getElementById('export-code-box').value = payload;
-      } else if (id === 'settings-modal') {
-        document.getElementById('cfg-subject').value = appState.config.subject;
-        document.getElementById('cfg-grade').value = appState.config.grade;
-        document.getElementById('cfg-book').value = appState.config.book;
-        document.getElementById('cfg-duration').value = appState.config.duration;
-        document.getElementById('cfg-teacher').value = appState.config.teacher;
-        document.getElementById('cfg-school').value = appState.config.school;
-      }
-      document.getElementById(id).classList.remove('hidden');
+    function goToStudyForUnit(unitId) {
+      closeModal('study-modal');
+      studyFilterUnit = unitId;
+      studyFilterSection = 'all';
+      switchStudentTab('study');
+      updateStudyPillsUI();
+      renderStudyHub();
     }
 
-    function closeModal(id) {
-      document.getElementById(id).classList.add('hidden');
+    // =========================================================
+    // واجهة الطالب: تبويب الشروحات والمفردات والفيديو (ملف المراجعة الشامل)
+    // =========================================================
+    function setStudyUnit(u) {
+      studyFilterUnit = u;
+      updateStudyPillsUI();
+      renderStudyHub();
     }
 
-    // تحديث الترويسة العلوية
-    function renderHeaderMeta() {
-      const c = appState.config;
-      document.getElementById('header-badge-book').textContent = c.book;
-      document.getElementById('header-meta-sub').textContent = `${c.subject} - ${c.grade} • ${c.teacher} (${c.school})`;
-      document.getElementById('header-countdown').textContent = c.duration;
+    function setStudySection(sec) {
+      studyFilterSection = sec;
+      updateStudyPillsUI();
+      renderStudyHub();
     }
 
-    // حفظ إعدادات التعميم
-    function saveAppConfig() {
-      appState.config = {
-        subject: document.getElementById('cfg-subject').value.trim() || DEFAULT_CONFIG.subject,
-        grade: document.getElementById('cfg-grade').value.trim() || DEFAULT_CONFIG.grade,
-        book: document.getElementById('cfg-book').value.trim() || DEFAULT_CONFIG.book,
-        duration: document.getElementById('cfg-duration').value.trim() || DEFAULT_CONFIG.duration,
-        teacher: document.getElementById('cfg-teacher').value.trim() || DEFAULT_CONFIG.teacher,
-        school: document.getElementById('cfg-school').value.trim() || DEFAULT_CONFIG.school
-      };
-      saveState();
-      renderHeaderMeta();
-      closeModal('settings-modal');
-      showToast('تم حفظ الإعدادات وتحديث بيانات الخريطة بنجاح');
+    function updateStudyPillsUI() {
+      document.querySelectorAll('.st-u-pill').forEach(btn => {
+        const active = btn.dataset.unit === studyFilterUnit;
+        btn.className = active
+          ? 'st-u-pill px-3 py-1.5 rounded-xl text-xs font-extrabold bg-navy-800 text-white transition'
+          : 'st-u-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+      });
+      document.querySelectorAll('.st-s-pill').forEach(btn => {
+        const active = btn.dataset.sec === studyFilterSection;
+        btn.className = active
+          ? 'st-s-pill px-3 py-1.5 rounded-xl text-xs font-extrabold bg-skyEdu-600 text-white transition'
+          : 'st-s-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+      });
     }
 
-    function resetAllDefaultData() {
-      localStorage.removeItem(STORAGE_KEY);
-      appState.config = { ...DEFAULT_CONFIG };
-      appState.skillMastery = {};
-      appState.diagnosticAnswers = {};
-      appState.diagnosticSubmitted = false;
-      appState.revisionPlan = JSON.parse(JSON.stringify(DEFAULT_REVISION_PLAN));
-      saveState();
-      renderAll();
-      closeModal('settings-modal');
-      showToast('تمت استعادة البيانات الافتراضية لكتاب Top Goal 3', 'info');
+    function renderStudyHub() {
+      const showG = studyFilterSection === 'all' || studyFilterSection === 'grammar';
+      const showV = studyFilterSection === 'all' || studyFilterSection === 'vocab';
+      const showVid = studyFilterSection === 'all' || studyFilterSection === 'videos';
+
+      document.getElementById('study-grammar-section').classList.toggle('hidden', !showG);
+      document.getElementById('study-vocab-section').classList.toggle('hidden', !showV);
+      document.getElementById('study-videos-section').classList.toggle('hidden', !showVid);
+
+      if (showG) renderStudyGrammar();
+      if (showV) renderStudyVocab();
+      if (showVid) renderStudyVideos();
     }
 
-    // نسخ رمز المشاركة
-    function copyExportCode() {
-      const box = document.getElementById('export-code-box');
-      box.select();
-      box.setSelectionRange(0, 99999);
-      try {
-        document.execCommand('copy');
-        showToast('تم نسخ رمز الخريطة والتقدم إلى الحافظة');
-      } catch (err) {
-        showToast('يرجى نسخ الرمز يدويًا من المربع', 'warning');
-      }
-    }
+    function renderStudyGrammar() {
+      const q = (document.getElementById('study-search-input')?.value || '').trim().toLowerCase();
+      const filtered = GRAMMAR_GUIDES.filter(g => {
+        if (studyFilterUnit !== 'all' && g.unit !== studyFilterUnit) return false;
+        if (!q) return true;
+        return g.title.toLowerCase().includes(q) || g.enTitle.toLowerCase().includes(q) || g.explanation.toLowerCase().includes(q) || g.formula.toLowerCase().includes(q);
+      });
 
-    // استيراد رمز التقدم
-    function importProgressCode() {
-      const raw = document.getElementById('import-code-box').value.trim();
-      if (!raw) {
-        showToast('يرجى لصق رمز التقدم أولًا', 'warning');
+      document.getElementById('grammar-count-badge').textContent = `${filtered.length} قاعدة`;
+      const grid = document.getElementById('study-grammar-grid');
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="lg:col-span-2 bg-white rounded-2xl p-6 text-center text-xs font-bold text-slate-400 border border-slate-200">لا توجد قواعد مطابقة للبحث.</div>`;
         return;
       }
-      try {
-        const decoded = JSON.parse(decodeURIComponent(escape(atob(raw))));
-        if (decoded.skillMastery) appState.skillMastery = decoded.skillMastery;
-        if (decoded.config) appState.config = { ...appState.config, ...decoded.config };
-        if (decoded.studentName) appState.studentName = decoded.studentName;
-        if (decoded.unitAnalytics) appState.unitAnalytics = decoded.unitAnalytics;
-        saveState();
-        renderAll();
-        closeModal('share-modal');
-        showToast(`تم استيراد بيانات الإتقان بنجاح ${decoded.studentName ? '(' + decoded.studentName + ')' : ''}`);
-      } catch (e) {
-        showToast('الرمز المدخل غير صالح، تأكد من نسخه كاملًا', 'warning');
-      }
-    }
 
-    // التبديل بين مسار المعلم ومسار الطالب
-    function switchMode(mode) {
-      appState.mode = mode;
-      const teacherView = document.getElementById('view-teacher');
-      const studentView = document.getElementById('view-student');
-      const btnTeacher = document.getElementById('btn-mode-teacher');
-      const btnStudent = document.getElementById('btn-mode-student');
-
-      if (mode === 'teacher') {
-        teacherView.classList.remove('hidden');
-        studentView.classList.add('hidden');
-        btnTeacher.className = 'flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-skyedu-600 text-white shadow';
-        btnStudent.className = 'flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-slate-300 hover:text-white';
-        renderSkillMap();
-      } else {
-        teacherView.classList.add('hidden');
-        studentView.classList.remove('hidden');
-        btnStudent.className = 'flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-emerald-600 text-white shadow';
-        btnTeacher.className = 'flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-slate-300 hover:text-white';
-        renderDiagnosticTest();
-        renderStudentBreakdown();
-      }
-      saveState();
-    }
-
-    // التبديل بين تبويبات المعلم
-    function switchTeacherTab(tab) {
-      appState.teacherTab = tab;
-      ['map', 'plan', 'analytics', 'sources'].forEach(t => {
-        const panel = document.getElementById(`teacher-panel-${t}`);
-        const btn = document.getElementById(`t-tab-${t}`);
-        if (t === tab) {
-          panel.classList.remove('hidden');
-          btn.className = 't-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-navy-800 text-white transition flex items-center gap-2';
-        } else {
-          panel.classList.add('hidden');
-          btn.className = 't-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 transition flex items-center gap-2';
-        }
-      });
-      if (tab === 'plan') renderRevisionPlan();
-      if (tab === 'analytics') renderPrePostAnalytics();
-    }
-
-    // التبديل بين تبويبات الطالب
-    function switchStudentTab(tab) {
-      appState.studentTab = tab;
-      ['diagnostic', 'adaptive', 'myplan'].forEach(t => {
-        const panel = document.getElementById(`student-panel-${t}`);
-        const btn = document.getElementById(`s-tab-${t}`);
-        if (t === tab) {
-          panel.classList.remove('hidden');
-          btn.className = 's-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-500 text-white shadow transition';
-        } else {
-          panel.classList.add('hidden');
-          btn.className = 's-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/10 hover:bg-white/20 text-white transition';
-        }
-      });
-      if (tab === 'adaptive') generateAdaptiveDrill();
-      if (tab === 'myplan') renderStudentBreakdown();
-    }
-
-    // حساب نسبة الإتقان العامة
-    function updateGlobalMasteryUI() {
-      const allSkills = CURRICULUM_DATA.flatMap(u => u.skills);
-      const values = allSkills.map(s => appState.skillMastery[s.id] ?? 0);
-      const avg = Math.round(values.reduce((a, b) => a + b, 0) / allSkills.length);
-      document.getElementById('global-mastery-bar').style.width = `${avg}%`;
-      document.getElementById('global-mastery-text').textContent = `${avg}%`;
-    }
-
-    // إعادة ضبط الفلاتر
-    function resetFilters() {
-      document.getElementById('filter-unit').value = 'all';
-      document.getElementById('filter-priority').value = 'all';
-      document.getElementById('filter-type').value = 'all';
-      document.getElementById('filter-search').value = '';
-      renderSkillMap();
-    }
-
-    // رسم خريطة المهارات التفاعلية
-    function renderSkillMap() {
-      const unitFilter = document.getElementById('filter-unit').value;
-      const priorityFilter = document.getElementById('filter-priority').value;
-      const typeFilter = document.getElementById('filter-type').value;
-      const searchQuery = document.getElementById('filter-search').value.trim().toLowerCase();
-
-      const container = document.getElementById('skills-map-container');
-      container.innerHTML = '';
-
-      let visibleCount = 0;
-
-      const priorityMeta = {
-        high: { label: 'أولوية مرتفعة', badge: 'bg-coral-50 text-coral-600 border-coral-200', dot: 'bg-coral-500' },
-        medium: { label: 'أولوية متوسطة', badge: 'bg-amber-50 text-amber-600 border-amber-200', dot: 'bg-amber-500' },
-        quick: { label: 'مراجعة سريعة', badge: 'bg-emerald-50 text-emerald-600 border-emerald-200', dot: 'bg-emerald-500' }
-      };
-
-      const typeMeta = {
-        grammar: { label: 'قواعد نحوية', color: 'text-indigo-600 bg-indigo-50' },
-        vocab: { label: 'مفردات وتراكيب', color: 'text-skyedu-600 bg-skyedu-50' },
-        reading: { label: 'قراءة وتكامل', color: 'text-teal-600 bg-teal-50' }
-      };
-
-      CURRICULUM_DATA.forEach(unit => {
-        if (unitFilter !== 'all' && unit.unitId !== unitFilter) return;
-
-        const filteredSkills = unit.skills.filter(skill => {
-          if (priorityFilter !== 'all' && skill.priority !== priorityFilter) return false;
-          if (typeFilter !== 'all' && skill.type !== typeFilter) return false;
-          if (searchQuery) {
-            const hay = `${skill.title} ${skill.enTitle} ${skill.outcome}`.toLowerCase();
-            if (!hay.includes(searchQuery)) return false;
-          }
-          return true;
-        });
-
-        if (filteredSkills.length === 0) return;
-        visibleCount += filteredSkills.length;
-
-        // حساب متوسط إتقان الوحدة
-        const unitAvg = Math.round(
-          filteredSkills.reduce((acc, s) => acc + (appState.skillMastery[s.id] ?? 0), 0) / filteredSkills.length
-        );
-
-        const unitSection = document.createElement('div');
-        unitSection.className = 'bg-white rounded-3xl p-5 shadow-sm border border-slate-200/90 space-y-4';
-        unitSection.innerHTML = `
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
-            <div>
-              <div class="flex items-center gap-2.5">
-                <span class="px-3 py-1 rounded-xl bg-navy-800 text-white text-xs font-extrabold ltr-text">${unit.unitId}</span>
-                <h3 class="text-base sm:text-lg font-extrabold text-navy-900 ltr-text text-right">${unit.unitTitle}</h3>
+      grid.innerHTML = filtered.map(g => `
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col justify-between gap-3.5 print-break">
+          <div class="space-y-3">
+            <div class="flex items-start justify-between gap-2 border-b border-slate-100 pb-2.5">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="en-box px-2 py-0.5 rounded-lg bg-navy-800 text-white text-[11px] font-bold">${g.unit}</span>
+                  <span class="text-[11px] font-bold text-slate-400">${g.pages}</span>
+                </div>
+                <h4 class="text-sm sm:text-base font-extrabold text-navy-900 mt-1">${g.title}</h4>
+                <p class="en-box text-xs font-bold text-skyEdu-600">${g.enTitle}</p>
               </div>
-              <p class="text-xs text-slate-500 mt-1">${unit.unitSubtitle}</p>
             </div>
-            <div class="flex items-center gap-2.5 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200/70">
-              <span class="text-xs text-slate-500 font-semibold">إتقان الوحدة:</span>
-              <div class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden">
-                <div class="h-full ${unitAvg >= 80 ? 'bg-emerald-500' : unitAvg >= 50 ? 'bg-amber-500' : 'bg-skyedu-500'}" style="width: ${unitAvg}%"></div>
+
+            <div class="en-box p-3 rounded-xl bg-navy-900 text-sky-200 text-xs font-bold leading-relaxed">
+              ${g.formula}
+            </div>
+
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${g.explanation}</p>
+
+            ${g.table ? `
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs border-collapse border border-slate-200 rounded-xl overflow-hidden">
+                  <thead>
+                    <tr class="bg-slate-100 text-navy-900 font-bold">
+                      ${g.table.headers.map(h => `<th class="p-2 border border-slate-200 text-center">${h}</th>`).join('')}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${g.table.rows.map(r => `
+                      <tr class="bg-white">
+                        ${r.map(cell => `<td class="p-2 border border-slate-200 text-center font-semibold en-box">${cell}</td>`).join('')}
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
               </div>
-              <span class="text-xs font-extrabold text-navy-800">${unitAvg}%</span>
+            ` : ''}
+
+            <div class="space-y-1.5">
+              <p class="text-[11px] font-extrabold text-slate-500">أمثلة مترجمة من الكتاب:</p>
+              ${g.examples.map(ex => `
+                <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                  <p class="en-box font-bold text-navy-900">${ex.en}</p>
+                  <p class="text-slate-600 mt-0.5">${ex.ar}</p>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="p-2.5 rounded-xl bg-amberEdu-50 border border-amber-200 text-xs text-amber-900 font-semibold">
+              <strong>تنبيه مهم:</strong> ${g.warning}
             </div>
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            ${filteredSkills.map(skill => {
-              const p = priorityMeta[skill.priority];
-              const t = typeMeta[skill.type];
-              const mastery = appState.skillMastery[skill.id] ?? 0;
-              const masteryColor = mastery >= 80 ? 'bg-emerald-500' : mastery >= 50 ? 'bg-amber-500' : 'bg-slate-300';
+
+          <div class="pt-2 border-t border-slate-100 flex justify-end no-print">
+            <button onclick="practiceSpecificSkill('${g.skillId}')" class="bg-emeraldEdu-600 hover:bg-emeraldEdu-500 text-white text-xs font-extrabold px-4 py-2 rounded-xl transition">
+              تدرّب على هذه القاعدة ←
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function practiceSpecificSkill(skillId) {
+      switchStudentTab('adaptive');
+      generateAdaptiveSession(skillId);
+    }
+
+    function speakWord(word) {
+      try {
+        if (!('speechSynthesis' in window)) {
+          showToast('متصفحك لا يدعم النطق الصوتي', 'error');
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(word);
+        utter.lang = 'en-US';
+        utter.rate = 0.9;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        showToast('تعذر تشغيل النطق الصوتي', 'error');
+      }
+    }
+
+    function toggleVocabMastered(wordKey) {
+      state.vocabMastered[wordKey] = !state.vocabMastered[wordKey];
+      saveState();
+      renderStudyVocab();
+    }
+
+    function renderStudyVocab() {
+      const q = (document.getElementById('study-search-input')?.value || '').trim().toLowerCase();
+      const mode = document.getElementById('flashcard-mode-select')?.value || 'normal';
+      const filtered = VOCAB_BANK.filter(v => {
+        if (studyFilterUnit !== 'all' && v.unit !== studyFilterUnit) return false;
+        if (!q) return true;
+        return v.en.toLowerCase().includes(q) || v.ar.toLowerCase().includes(q);
+      });
+
+      const masteredCount = VOCAB_BANK.filter(v => state.vocabMastered[v.en]).length;
+      document.getElementById('vocab-mastered-counter').textContent = `حفظت: ${masteredCount} / ${VOCAB_BANK.length}`;
+
+      const cont = document.getElementById('study-vocab-container');
+      if (!filtered.length) {
+        cont.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-xs font-bold text-slate-400 border border-slate-200">لا توجد مفردات مطابقة للبحث.</div>`;
+        return;
+      }
+
+      const grouped = {};
+      filtered.forEach(v => {
+        if (!grouped[v.unit]) grouped[v.unit] = [];
+        grouped[v.unit].push(v);
+      });
+
+      cont.innerHTML = UNITS.filter(u => grouped[u.id]).map(u => `
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3 print-break">
+          <div class="flex items-center gap-2 pb-2 border-b border-slate-100">
+            <span class="en-box px-2 py-0.5 rounded-lg bg-emeraldEdu-600 text-white text-xs font-bold">${u.id}</span>
+            <h4 class="text-sm font-extrabold text-navy-900">${u.title}</h4>
+            <span class="text-xs text-slate-400 font-bold">(${grouped[u.id].length} كلمة)</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5">
+            ${grouped[u.id].map((v, idx) => {
+              const isM = !!state.vocabMastered[v.en];
+              const safeEn = v.en.replace(/'/g, "\\'");
+              const cardId = `vc-${u.id}-${idx}`;
+              const hideAr = mode === 'hide-ar';
+              const hideEn = mode === 'hide-en';
               return `
-                <div id="node-${skill.id}"
-                     onmouseenter="highlightRelations('${skill.id}', true)"
-                     onmouseleave="highlightRelations('${skill.id}', false)"
-                     onclick="openSkillDetail('${skill.id}')"
-                     class="skill-node cursor-pointer rounded-2xl p-4 border border-slate-200 bg-slate-50/60 hover:bg-white flex flex-col justify-between gap-3">
-                  <div>
-                    <div class="flex items-center justify-between gap-2 mb-2">
-                      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${p.badge}">
-                        <span class="w-2 h-2 rounded-full ${p.dot}"></span>
-                        ${p.label}
-                      </span>
-                      <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold ${t.color}">${t.label}</span>
+                <div class="p-3 rounded-xl border ${isM ? 'border-emerald-300 bg-emeraldEdu-50/50' : 'border-slate-200 bg-slate-50/70'} flex flex-col justify-between gap-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="flex-1 cursor-pointer" onclick="document.getElementById('${cardId}-rev')?.classList.toggle('blur-sm')">
+                      <p class="en-box text-sm font-extrabold text-navy-900 ${hideEn ? 'blur-sm select-none transition' : ''}" id="${hideEn ? cardId + '-rev' : ''}">${v.en}</p>
+                      <p class="text-xs font-bold text-slate-600 mt-0.5 ${hideAr ? 'blur-sm select-none transition' : ''}" id="${hideAr ? cardId + '-rev' : ''}">${v.ar}</p>
                     </div>
-                    <h4 class="text-sm sm:text-base font-extrabold text-navy-900 leading-snug">${skill.title}</h4>
-                    <p class="text-xs font-semibold text-slate-500 ltr-text text-right mt-0.5">${skill.enTitle}</p>
-                    <p class="text-xs text-slate-600 mt-2 line-clamp-2 leading-relaxed">${skill.outcome}</p>
+                    <button onclick="speakWord('${safeEn}')" title="استمع للنطق" class="w-8 h-8 rounded-lg bg-white border border-slate-200 hover:border-skyEdu-500 text-skyEdu-600 flex items-center justify-center shrink-0 no-print transition">
+                      🔊
+                    </button>
                   </div>
-                  <div class="pt-2.5 border-t border-slate-200/70 flex items-center justify-between gap-3">
-                    <div class="flex items-center gap-2 flex-1">
-                      <span class="text-[11px] font-bold text-slate-500">الإتقان:</span>
-                      <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
-                        <div class="h-full ${masteryColor} transition-all" style="width: ${mastery}%"></div>
-                      </div>
-                      <span class="text-[11px] font-extrabold text-navy-800">${mastery}%</span>
-                    </div>
-                    <span class="text-xs font-bold text-skyedu-600 flex items-center gap-1 shrink-0">
-                      <span>التحليل والعلاج</span>
-                      <span>←</span>
-                    </span>
+                  <div class="flex items-center justify-between pt-1.5 border-t border-slate-200/60 no-print">
+                    <span class="text-[10px] text-slate-400">${(hideAr || hideEn) ? 'انقر للكشف' : ''}</span>
+                    <button onclick="toggleVocabMastered('${safeEn}')" class="text-[11px] font-extrabold px-2 py-0.5 rounded-lg transition ${isM ? 'bg-emeraldEdu-500 text-white' : 'bg-white border border-slate-200 text-slate-500 hover:text-emeraldEdu-600'}">
+                      ${isM ? '✓ حفظتها' : 'تحديد كمحفوظة'}
+                    </button>
                   </div>
                 </div>
               `;
             }).join('')}
           </div>
-        `;
-        container.appendChild(unitSection);
-      });
-
-      document.getElementById('visible-skills-count').textContent = `${visibleCount} مهارة`;
-      if (visibleCount === 0) {
-        container.innerHTML = `
-          <div class="bg-white rounded-2xl p-10 text-center border border-slate-200">
-            <p class="text-base font-bold text-slate-600">لا توجد مهارات مطابقة لخيارات التصفية الحالية.</p>
-            <button onclick="resetFilters()" class="mt-3 px-4 py-2 bg-skyedu-600 text-white text-xs font-bold rounded-xl">عرض جميع المهارات</button>
-          </div>
-        `;
-      }
-    }
-
-    // إبراز العلاقات الترابطية عند التحويم
-    function highlightRelations(skillId, active) {
-      const allSkills = CURRICULUM_DATA.flatMap(u => u.skills);
-      const current = allSkills.find(s => s.id === skillId);
-      if (!current || !current.relatedSkills) return;
-      current.relatedSkills.forEach(relId => {
-        const el = document.getElementById(`node-${relId}`);
-        if (el) {
-          if (active) el.classList.add('highlighted-rel', 'bg-skyedu-50/70');
-          else el.classList.remove('highlighted-rel', 'bg-skyedu-50/70');
-        }
-      });
-    }
-
-    // فتح بطاقة التفاصيل التحليلية والعلاجية للمهارة
-    function openSkillDetail(skillId) {
-      const allSkills = CURRICULUM_DATA.flatMap(u => u.skills);
-      const skill = allSkills.find(s => s.id === skillId);
-      if (!skill) return;
-
-      const currentMastery = appState.skillMastery[skill.id] ?? 0;
-
-      const content = document.getElementById('skill-modal-content');
-      content.innerHTML = `
-        <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-4">
-          <div>
-            <span class="text-xs font-bold text-skyedu-600 ltr-text">${skill.enTitle}</span>
-            <h3 class="text-lg sm:text-xl font-extrabold text-navy-900 mt-0.5">${skill.title}</h3>
-          </div>
-          <button onclick="closeModal('skill-modal')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">✕</button>
-        </div>
-
-        <!-- ناتج التعلم ومبرر التصنيف -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div class="p-3.5 rounded-2xl bg-skyedu-50 border border-skyedu-200/80">
-            <p class="text-xs font-extrabold text-skyedu-700 mb-1">ناتج التعلم المستهدف:</p>
-            <p class="text-xs text-slate-700 leading-relaxed">${skill.outcome}</p>
-          </div>
-          <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200/80">
-            <p class="text-xs font-extrabold text-amber-700 mb-1">مبرر تصنيف الأولوية:</p>
-            <p class="text-xs text-slate-700 leading-relaxed">${skill.rationale}</p>
-          </div>
-        </div>
-
-        <!-- الأخطاء الشائعة المتوقعة -->
-        <div class="p-4 rounded-2xl bg-coral-50/70 border border-coral-200/80">
-          <p class="text-xs font-extrabold text-coral-700 mb-2">الأخطاء الشائعة المتوقعة لدى الطلاب:</p>
-          <ul class="list-disc list-inside space-y-1 text-xs text-slate-700">
-            ${skill.commonErrors.map(err => `<li>${err}</li>`).join('')}
-          </ul>
-        </div>
-
-        <!-- سؤال تشخيصي سريع للمعلم -->
-        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-          <p class="text-xs font-extrabold text-navy-900">سؤال تشخيصي سريع (للسبورة أو التقويم الختامي):</p>
-          <p class="text-sm font-bold text-navy-800 ltr-text text-left bg-white p-3 rounded-xl border border-slate-200">${skill.diagnosticQ.q}</p>
-          <div class="grid grid-cols-2 gap-2 pt-1 ltr-text text-left">
-            ${skill.diagnosticQ.options.map((opt, idx) => `
-              <div class="px-3 py-1.5 rounded-lg text-xs font-semibold border ${idx === skill.diagnosticQ.answer ? 'bg-emerald-50 border-emerald-400 text-emerald-800 font-bold' : 'bg-white border-slate-200 text-slate-600'}">
-                ${String.fromCharCode(65 + idx)}. ${opt} ${idx === skill.diagnosticQ.answer ? '✓' : ''}
-              </div>
-            `).join('')}
-          </div>
-          <p class="text-xs text-emerald-700 font-semibold pt-1">التفسير: ${skill.diagnosticQ.explanation}</p>
-        </div>
-
-        <!-- النشاط العلاجي المقترح -->
-        <div class="p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200">
-          <p class="text-xs font-extrabold text-emerald-800 mb-1">النشاط العلاجي الصفي المقترح:</p>
-          <p class="text-xs text-slate-700 leading-relaxed">${skill.remedialActivity}</p>
-        </div>
-
-        <!-- تحديث نسبة إتقان المهارة يدويًا من قبل المعلم -->
-        <div class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="flex items-center gap-3 flex-1">
-            <label class="text-xs font-bold text-navy-900 shrink-0">تحديث إتقان المهارة للصف:</label>
-            <input type="range" min="0" max="100" step="5" value="${currentMastery}"
-                   oninput="document.getElementById('modal-range-val').textContent = this.value + '%'"
-                   onchange="updateSkillMasteryManual('${skill.id}', this.value)"
-                   class="flex-1 accent-skyedu-600" />
-            <span id="modal-range-val" class="text-xs font-extrabold text-skyedu-600 w-10">${currentMastery}%</span>
-          </div>
-          <button onclick="closeModal('skill-modal')" class="bg-navy-800 text-white text-xs font-bold px-5 py-2 rounded-xl">إغلاق</button>
-        </div>
-      `;
-      openModal('skill-modal');
-    }
-
-    function updateSkillMasteryManual(skillId, val) {
-      appState.skillMastery[skillId] = parseInt(val, 10);
-      saveState();
-      renderSkillMap();
-      showToast('تم تحديث مؤشر إتقان المهارة');
-    }
-
-    // رسم خطة المراجعة الصفية (3 أسابيع)
-    function renderRevisionPlan() {
-      const container = document.getElementById('revision-plan-container');
-      let totalSessions = 0;
-      let doneSessions = 0;
-
-      container.innerHTML = appState.revisionPlan.map((weekObj, wIdx) => {
-        weekObj.sessions.forEach(s => {
-          totalSessions++;
-          if (s.done) doneSessions++;
-        });
-
-        return `
-          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col justify-between space-y-4">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="px-3 py-1 rounded-xl bg-navy-800 text-white text-xs font-extrabold">الأسبوع ${weekObj.week}</span>
-                <span class="text-[11px] font-bold text-skyedu-600">5 حصص مراجعة</span>
-              </div>
-              <h3 class="text-sm font-extrabold text-navy-900">${weekObj.title}</h3>
-              <p class="text-xs text-slate-500 mt-1">${weekObj.focus}</p>
-
-              <div class="space-y-2.5 mt-4">
-                ${weekObj.sessions.map((sess, sIdx) => `
-                  <div class="p-3 rounded-xl bg-white border ${sess.done ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-200'} flex items-start gap-2.5 transition">
-                    <input type="checkbox" ${sess.done ? 'checked' : ''}
-                           onchange="togglePlanSession(${wIdx}, ${sIdx})"
-                           class="mt-1 w-4 h-4 accent-emerald-600 rounded cursor-pointer shrink-0" />
-                    <div class="flex-1 min-w-0">
-                      <div class="flex items-center justify-between gap-1">
-                        <span class="text-[11px] font-bold text-slate-400">${sess.day}</span>
-                        <button onclick="openSkillDetail('${sess.skillRef}')" class="text-[11px] font-bold text-skyedu-600 hover:underline">عرض المهارة</button>
-                      </div>
-                      <p class="text-xs font-bold ${sess.done ? 'line-through text-slate-400' : 'text-navy-900'} mt-0.5 leading-snug">${sess.topic}</p>
-                    </div>
-                  </div>
-                `).join('')}
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      const pct = Math.round((doneSessions / totalSessions) * 100);
-      document.getElementById('plan-progress-bar').style.width = `${pct}%`;
-      document.getElementById('plan-progress-text').textContent = `${doneSessions} / ${totalSessions} حصة (${pct}%)`;
-    }
-
-    function togglePlanSession(wIdx, sIdx) {
-      appState.revisionPlan[wIdx].sessions[sIdx].done = !appState.revisionPlan[wIdx].sessions[sIdx].done;
-      saveState();
-      renderRevisionPlan();
-    }
-
-    // رسم أداة قياس الإتقان القبلي والبعدي
-    function renderPrePostAnalytics() {
-      const tbody = document.getElementById('pre-post-table-body');
-      const chart = document.getElementById('pre-post-chart');
-      let totalPre = 0;
-      let totalPost = 0;
-
-      tbody.innerHTML = CURRICULUM_DATA.map(u => {
-        const data = appState.unitAnalytics[u.unitId] || { pre: 50, post: 80 };
-        const diff = data.post - data.pre;
-        totalPre += data.pre;
-        totalPost += data.post;
-
-        return `
-          <tr class="hover:bg-slate-50">
-            <td class="p-3 font-bold text-navy-900 ltr-text text-right">${u.unitId}: ${u.unitTitle.split(':')[0]}</td>
-            <td class="p-3 text-center">
-              <input type="number" min="0" max="100" value="${data.pre}"
-                     onchange="updateUnitAnalytic('${u.unitId}', 'pre', this.value)"
-                     class="w-16 text-center border border-slate-300 rounded-lg py-1 font-bold text-amber-700 bg-amber-50/50" />
-            </td>
-            <td class="p-3 text-center">
-              <input type="number" min="0" max="100" value="${data.post}"
-                     onchange="updateUnitAnalytic('${u.unitId}', 'post', this.value)"
-                     class="w-16 text-center border border-slate-300 rounded-lg py-1 font-bold text-emerald-700 bg-emerald-50/50" />
-            </td>
-            <td class="p-3 text-center font-extrabold ${diff >= 0 ? 'text-emerald-600' : 'text-coral-600'}">
-              ${diff >= 0 ? '+' + diff : diff}%
-            </td>
-          </tr>
-        `;
-      }).join('');
-
-      chart.innerHTML = CURRICULUM_DATA.map(u => {
-        const data = appState.unitAnalytics[u.unitId] || { pre: 50, post: 80 };
-        return `
-          <div class="flex flex-col items-center gap-1.5 flex-1">
-            <div class="w-full flex items-end justify-center gap-1.5 h-44">
-              <div class="w-4 sm:w-6 bg-amber-400 rounded-t-lg transition-all duration-500 relative group" style="height: ${data.pre}%">
-                <span class="absolute -top-5 left-1/2 -translate-x-1/2 text-[10px] font-bold text-amber-700">${data.pre}%</span>
-              </div>
-              <div class="w-4 sm:w-6 bg-emerald-500 rounded-t-lg transition-all duration-500 relative group" style="height: ${data.post}%">
-                <span class="absolute -top-5 left-1/2 -translate-x-1/2 text-[10px] font-bold text-emerald-700">${data.post}%</span>
-              </div>
-            </div>
-            <span class="text-xs font-extrabold text-navy-800 ltr-text">${u.unitId}</span>
-          </div>
-        `;
-      }).join('');
-
-      const avgPre = Math.round(totalPre / CURRICULUM_DATA.length);
-      const avgPost = Math.round(totalPost / CURRICULUM_DATA.length);
-      const avgGain = avgPost - avgPre;
-      document.getElementById('analytics-summary-box').innerHTML = `
-        متوسط إتقان الفصل قبل المراجعة: <strong class="text-amber-600">${avgPre}%</strong> • 
-        متوسط الإتقان بعد المراجعة: <strong class="text-emerald-600">${avgPost}%</strong> • 
-        معدل النمو المعرفي المتحقق: <strong class="text-skyedu-600">${avgGain >= 0 ? '+' + avgGain : avgGain}%</strong>
-      `;
-    }
-
-    function updateUnitAnalytic(unitId, field, val) {
-      const num = Math.max(0, Math.min(100, parseInt(val, 10) || 0));
-      appState.unitAnalytics[unitId][field] = num;
-      saveState();
-      renderPrePostAnalytics();
-    }
-
-    function syncStudentResultToPreTest() {
-      CURRICULUM_DATA.forEach(u => {
-        const avg = Math.round(u.skills.reduce((acc, s) => acc + (appState.skillMastery[s.id] ?? 0), 0) / u.skills.length);
-        if (avg > 0) {
-          appState.unitAnalytics[u.unitId].pre = avg;
-        }
-      });
-      saveState();
-      renderPrePostAnalytics();
-      showToast('تم استيراد متوسطات التشخيص الحالي إلى عمود القياس القبلي');
-    }
-
-    // =========================================================
-    // وظائف مسار الطالب (التقويم التشخيصي والتدريب التكيفي)
-    // =========================================================
-
-    function renderDiagnosticTest() {
-      const container = document.getElementById('diagnostic-questions-list');
-      const nameInput = document.getElementById('student-name-input');
-      if (appState.studentName) nameInput.value = appState.studentName;
-
-      // نأخذ أول 15 مهارة من المنهج لتكوين اختبار تشخيصي شامل من 15 سؤالًا
-      const allSkills = CURRICULUM_DATA.flatMap(u => u.skills).slice(0, 15);
-
-      container.innerHTML = allSkills.map((skill, index) => {
-        const selected = appState.diagnosticAnswers[skill.id];
-        const isSubmitted = appState.diagnosticSubmitted;
-        const isCorrect = selected === skill.diagnosticQ.answer;
-
-        return `
-          <div class="p-4 rounded-2xl border ${isSubmitted ? (isCorrect ? 'border-emerald-300 bg-emerald-50/30' : 'border-coral-300 bg-coral-50/30') : 'border-slate-200 bg-slate-50/50'} space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-extrabold text-navy-800">السؤال ${index + 1} من 15 • <span class="text-skyedu-600">${skill.title}</span></span>
-              ${isSubmitted ? (
-                isCorrect
-                  ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">إجابة صحيحة ✓</span>'
-                  : '<span class="px-2.5 py-0.5 rounded-full bg-coral-100 text-coral-800 text-xs font-bold">تحتاج مراجعة ✕</span>'
-              ) : ''}
-            </div>
-
-            <p class="text-sm sm:text-base font-bold text-navy-900 ltr-text text-left bg-white p-3 rounded-xl border border-slate-200">${skill.diagnosticQ.q}</p>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 ltr-text text-left">
-              ${skill.diagnosticQ.options.map((opt, optIdx) => {
-                let btnClass = 'bg-white border-slate-200 text-slate-700 hover:border-skyedu-400';
-                if (selected === optIdx && !isSubmitted) {
-                  btnClass = 'bg-skyedu-50 border-skyedu-500 text-skyedu-800 font-bold ring-2 ring-skyedu-200';
-                } else if (isSubmitted) {
-                  if (optIdx === skill.diagnosticQ.answer) {
-                    btnClass = 'bg-emerald-100 border-emerald-500 text-emerald-900 font-bold';
-                  } else if (selected === optIdx && optIdx !== skill.diagnosticQ.answer) {
-                    btnClass = 'bg-coral-100 border-coral-500 text-coral-900 font-bold';
-                  }
-                }
-                return `
-                  <button type="button" onclick="selectDiagnosticOption('${skill.id}', ${optIdx})"
-                          class="p-3 rounded-xl border text-xs sm:text-sm transition text-left flex items-center justify-between ${btnClass}">
-                    <span><strong>${String.fromCharCode(65 + optIdx)}.</strong> ${opt}</span>
-                    ${isSubmitted && optIdx === skill.diagnosticQ.answer ? '<span>✓</span>' : ''}
-                  </button>
-                `;
-              }).join('')}
-            </div>
-
-            ${isSubmitted && !isCorrect ? `
-              <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
-                <strong>الشرح التعليمي:</strong> ${skill.diagnosticQ.explanation}
-              </div>
-            ` : ''}
-          </div>
-        `;
-      }).join('');
-    }
-
-    function selectDiagnosticOption(skillId, optIdx) {
-      if (appState.diagnosticSubmitted) return;
-      appState.diagnosticAnswers[skillId] = optIdx;
-      renderDiagnosticTest();
-    }
-
-    function submitDiagnostic() {
-      const allSkills = CURRICULUM_DATA.flatMap(u => u.skills);
-      const testSkills = allSkills.slice(0, 15);
-      const answeredCount = Object.keys(appState.diagnosticAnswers).length;
-
-      if (answeredCount < 5) {
-        showToast('يرجى الإجابة عن 5 أسئلة على الأقل لتشخيص مستواك بدقة', 'warning');
-        return;
-      }
-
-      appState.studentName = document.getElementById('student-name-input').value.trim();
-      appState.diagnosticSubmitted = true;
-
-      let correctCount = 0;
-      testSkills.forEach(skill => {
-        const ans = appState.diagnosticAnswers[skill.id];
-        if (ans === skill.diagnosticQ.answer) {
-          appState.skillMastery[skill.id] = 100;
-          correctCount++;
-        } else if (ans !== undefined) {
-          appState.skillMastery[skill.id] = 35; // غير متقنة
-        }
-      });
-
-      // تحديث المهارة 16 بناءً على متوسط الوحدة 4
-      const u4Avg = Math.round((appState.skillMastery['S4_1'] + appState.skillMastery['S4_2'] + appState.skillMastery['S4_3']) / 3) || 50;
-      appState.skillMastery['S4_4'] = u4Avg;
-
-      saveState();
-      renderDiagnosticTest();
-      renderStudentBreakdown();
-      showToast(`تم تحليل تشخيصك! أجبت بشكل صحيح على ${correctCount} من ${testSkills.length} سؤال`);
-    }
-
-    function resetDiagnostic() {
-      appState.diagnosticAnswers = {};
-      appState.diagnosticSubmitted = false;
-      appState.skillMastery = {};
-      saveState();
-      renderDiagnosticTest();
-      renderStudentBreakdown();
-      showToast('تم تصفير الاختبار التشخيصي، يمكنك البدء من جديد', 'info');
-    }
-
-    // توليد تدريبات تكيفية للمهارات غير المتقنة
-    function generateAdaptiveDrill() {
-      const container = document.getElementById('adaptive-drill-container');
-      const allSkills = CURRICULUM_DATA.flatMap(u => u.skills);
-
-      // اختيار المهارات التي إتقانها أقل من 80%
-      let weakSkills = allSkills.filter(s => (appState.skillMastery[s.id] ?? 0) < 80);
-      if (weakSkills.length === 0) {
-        weakSkills = allSkills.filter(s => s.priority === 'high');
-      }
-
-      const drills = [];
-      weakSkills.forEach(skill => {
-        const bankItems = ADAPTIVE_BANK[skill.id];
-        if (bankItems && bankItems.length > 0) {
-          const item = bankItems[Math.floor(Math.random() * bankItems.length)];
-          drills.push({ skill, item });
-        } else {
-          drills.push({
-            skill,
-            item: {
-              q: skill.diagnosticQ.q,
-              options: skill.diagnosticQ.options,
-              answer: skill.diagnosticQ.answer,
-              exp: skill.diagnosticQ.explanation
-            }
-          });
-        }
-      });
-
-      const selectedDrills = drills.slice(0, 6);
-
-      container.innerHTML = `
-        <div class="p-3.5 rounded-xl bg-skyedu-50 border border-skyedu-200 text-xs text-navy-800">
-          تم توليد <strong>${selectedDrills.length} تدريبات تكيفية</strong> تستهدف المهارات التي تحتاج إلى تعزيز لديك. عند الإجابة الصحيحة يرتفع مؤشر إتقانك تلقائيًا!
-        </div>
-        ${selectedDrills.map((d, idx) => `
-          <div id="drill-card-${idx}" class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold text-skyedu-700">تدريب تكيفي #${idx + 1} • ${d.skill.title}</span>
-              <span class="text-[11px] font-bold text-slate-400">الإتقان الحالي: ${appState.skillMastery[d.skill.id] ?? 0}%</span>
-            </div>
-            <p class="text-sm font-bold text-navy-900 ltr-text text-left bg-white p-3 rounded-xl border border-slate-200">${d.item.q}</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 ltr-text text-left">
-              ${d.item.options.map((opt, oIdx) => `
-                <button onclick="checkAdaptiveAnswer(${idx}, '${d.skill.id}', ${oIdx}, ${d.item.answer}, '${d.item.exp.replace(/'/g, "\\'")}')"
-                        class="drill-opt-${idx} p-2.5 rounded-xl border border-slate-200 bg-white hover:border-skyedu-500 text-xs sm:text-sm text-left transition">
-                  <strong>${String.fromCharCode(65 + oIdx)}.</strong> ${opt}
-                </button>
-              `).join('')}
-            </div>
-            <div id="drill-feedback-${idx}" class="hidden p-3 rounded-xl text-xs font-bold"></div>
-          </div>
-        `).join('')}
-      `;
-    }
-
-    function checkAdaptiveAnswer(drillIdx, skillId, chosen, correct, exp) {
-      const fb = document.getElementById(`drill-feedback-${drillIdx}`);
-      const buttons = document.querySelectorAll(`.drill-opt-${drillIdx}`);
-      buttons.forEach((b, i) => {
-        b.disabled = true;
-        if (i === correct) b.classList.add('bg-emerald-100', 'border-emerald-500', 'font-bold');
-        else if (i === chosen && chosen !== correct) b.classList.add('bg-coral-100', 'border-coral-500');
-      });
-
-      fb.classList.remove('hidden');
-      if (chosen === correct) {
-        fb.className = 'p-3 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200';
-        fb.innerHTML = `أحسنت! إجابة صحيحة ✓ — ${exp}`;
-        const prev = appState.skillMastery[skillId] ?? 40;
-        appState.skillMastery[skillId] = Math.min(100, prev + 30);
-        saveState();
-        renderStudentBreakdown();
-        showToast('رائع! ارتفع مؤشر إتقانك في هذه المهارة');
-      } else {
-        fb.className = 'p-3 rounded-xl text-xs font-bold bg-coral-50 text-coral-800 border border-coral-200';
-        fb.innerHTML = `حاول مجددًا في المرة القادمة ✕ — القاعدة: ${exp}`;
-      }
-    }
-
-    // عرض بطاقة تشخيص المهارات وخطة الطالب الشخصية
-    function renderStudentBreakdown() {
-      const breakdownEl = document.getElementById('student-mastery-breakdown');
-      const scheduleEl = document.getElementById('student-personal-schedule');
-      const allSkills = CURRICULUM_DATA.flatMap(u => u.skills);
-
-      const mastered = allSkills.filter(s => (appState.skillMastery[s.id] ?? 0) >= 80);
-      const needsWork = allSkills.filter(s => (appState.skillMastery[s.id] ?? 0) < 80);
-
-      breakdownEl.innerHTML = `
-        <div class="grid grid-cols-2 gap-2.5 text-center">
-          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
-            <p class="text-xs text-emerald-700 font-bold">مهارات متقنة</p>
-            <p class="text-2xl font-extrabold text-emerald-600 mt-0.5">${mastered.length}</p>
-          </div>
-          <div class="p-3 rounded-xl bg-coral-50 border border-coral-200">
-            <p class="text-xs text-coral-700 font-bold">تحتاج مراجعة</p>
-            <p class="text-2xl font-extrabold text-coral-600 mt-0.5">${needsWork.length}</p>
-          </div>
-        </div>
-        <div class="space-y-2 max-h-80 overflow-y-auto pl-1">
-          ${allSkills.map(s => {
-            const val = appState.skillMastery[s.id] ?? 0;
-            const badge = val >= 80 ? 'bg-emerald-100 text-emerald-800' : val > 0 ? 'bg-coral-100 text-coral-800' : 'bg-slate-100 text-slate-600';
-            const statusText = val >= 80 ? 'متقنة' : val > 0 ? 'غير متقنة' : 'لم تُقَس بعد';
-            return `
-              <div class="p-2.5 rounded-xl border border-slate-100 bg-slate-50 flex items-center justify-between gap-2 text-xs">
-                <span class="font-bold text-navy-900 truncate">${s.title}</span>
-                <span class="px-2 py-0.5 rounded-lg font-bold shrink-0 ${badge}">${statusText} (${val}%)</span>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      `;
-
-      // توليد خطة مراجعة شخصية بناءً على المهارات غير المتقنة
-      const priorityTargets = needsWork.length > 0 ? needsWork : allSkills.slice(0, 6);
-      const weeks = [
-        { title: 'الأسبوع الأول: معالجة الأولويات القصوى', items: priorityTargets.slice(0, 3) },
-        { title: 'الأسبوع الثاني: تثبيت القواعد والمفردات', items: priorityTargets.slice(3, 6) },
-        { title: 'الأسبوع الثالث: المراجعة النهائية والاختبار التجريبي', items: allSkills.filter(s => s.priority === 'high').slice(0, 3) }
-      ];
-
-      scheduleEl.innerHTML = weeks.map(w => `
-        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-          <h4 class="text-xs sm:text-sm font-extrabold text-navy-800">${w.title}</h4>
-          ${w.items.length > 0 ? `
-            <ul class="space-y-1.5 text-xs text-slate-700">
-              ${w.items.map(item => `
-                <li class="flex items-center justify-between bg-white p-2 rounded-xl border border-slate-200/70">
-                  <span>• مراجعة: <strong>${item.title}</strong></span>
-                  <button onclick="switchStudentTab('adaptive')" class="text-skyedu-600 font-bold hover:underline">تدرّب الآن</button>
-                </li>
-              `).join('')}
-            </ul>
-          ` : '<p class="text-xs text-emerald-600 font-bold">جميع مهارات هذا الأسبوع متقنة لديك!</p>'}
         </div>
       `).join('');
     }
 
-    // تهيئة التطبيق عند التحميل
-    function renderAll() {
-      renderHeaderMeta();
-      updateGlobalMasteryUI();
-      renderSkillMap();
-      renderRevisionPlan();
-      renderPrePostAnalytics();
-      renderDiagnosticTest();
-      renderStudentBreakdown();
+    function renderStudyVideos() {
+      const q = (document.getElementById('study-search-input')?.value || '').trim().toLowerCase();
+      const list = (state.videos || DEFAULT_VIDEOS).filter(v => {
+        if (studyFilterUnit !== 'all' && v.unit !== studyFilterUnit) return false;
+        if (!q) return true;
+        return v.title.toLowerCase().includes(q) || v.unit.toLowerCase().includes(q);
+      });
+
+      document.getElementById('videos-count-badge').textContent = `${list.length} فيديو`;
+      const grid = document.getElementById('study-videos-grid');
+      if (!list.length) {
+        grid.innerHTML = `<div class="md:col-span-2 lg:col-span-3 bg-white rounded-2xl p-6 text-center text-xs font-bold text-slate-400 border border-slate-200">لا توجد فيديوهات مطابقة للبحث.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(v => `
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-col justify-between gap-3 hover:border-crimsonEdu-500/50 transition">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-crimsonEdu-50 text-crimsonEdu-600 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+            <div>
+              <span class="en-box px-2 py-0.5 rounded-md bg-slate-100 text-navy-800 text-[10px] font-extrabold">${v.unit}</span>
+              <h4 class="text-xs sm:text-sm font-extrabold text-navy-900 mt-1 leading-snug">${v.title}</h4>
+            </div>
+          </div>
+          <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 rounded-xl bg-crimsonEdu-600 hover:bg-crimsonEdu-500 text-white text-xs font-extrabold text-center transition flex items-center justify-center gap-1.5">
+            <span>مشاهدة الشرح على يوتيوب</span>
+            <span>↗</span>
+          </a>
+        </div>
+      `).join('');
+    }
+// ... existing code ...
+    // =========================================================
+    // واجهة الطالب: التدريب التكيفي الذكي
+    // =========================================================
+    function generateAdaptiveSession(focusSkillId = null) {
+      const cont = document.getElementById('adaptive-session-container');
+      let pool = [];
+      if (focusSkillId) {
+        pool = ADAPTIVE_BANK.filter(q => q.skillId === focusSkillId);
+      } else {
+        let weakIds = SKILLS.filter(s => !state.skillMastery[s.id]).map(s => s.id);
+        if (weakIds.length === 0) weakIds = SKILLS.filter(s => s.priority === 'high').map(s => s.id);
+        pool = ADAPTIVE_BANK.filter(q => weakIds.includes(q.skillId));
+      }
+      const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, 6);
+// ... existing code ...
+                  <div class="flex-1">
+                    <p class="text-xs font-bold ${checked ? 'line-through text-slate-400' : 'text-navy-900'}">${s.title}</p>
+                    <p class="en-box text-[11px] text-slate-400">${s.enTitle}</p>
+                    <button type="button" onclick="goToStudyForUnit('${s.unit}')" class="text-[11px] font-bold text-skyEdu-600 hover:underline mt-1 no-print">الشرح والفيديو ←</button>
+                  </div>
+                </label>
+              `;
+            }).join('')}
+// ... existing code ...
+    // إعدادات التعميم و JSON
+    function populateTeacherSettings() {
+      const c = state.config;
+      document.getElementById('set-teacher').value = c.teacher;
+      document.getElementById('set-school').value = c.school;
+      document.getElementById('set-subject').value = c.subject;
+      document.getElementById('set-grade').value = c.grade;
+      document.getElementById('set-book').value = c.book;
+      document.getElementById('set-duration').value = c.duration;
+      document.getElementById('set-pin').value = '';
+      renderTeacherVideosManager();
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
-      loadState();
-      renderAll();
-      switchMode(appState.mode || 'teacher');
-    });
-  </script>
-</body>
-</html>
+    function renderTeacherVideosManager() {
+      const box = document.getElementById('teacher-videos-manage-list');
+      if (!box) return;
+      const list = state.videos || [];
+      if (!list.length) {
+        box.innerHTML = `<p class="p-4 text-center text-xs text-slate-400 font-bold">لا توجد فيديوهات مضافة.</p>`;
+        return;
+      }
+      box.innerHTML = list.map((v, i) => `
+        <div class="p-3 flex items-center justify-between gap-2 text-xs hover:bg-slate-50">
+          <div class="flex-1 min-w-0">
+            <span class="en-box px-2 py-0.5 rounded bg-navy-800 text-white font-bold text-[10px] ml-1.5">${v.unit}</span>
+            <span class="font-bold text-navy-900">${v.title}</span>
+            <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="block en-box text-[11px] text-skyEdu-600 truncate mt-0.5">${v.url}</a>
+          </div>
+          <button onclick="deleteTeacherVideo(${i})" class="text-crimsonEdu-600 hover:bg-rose-50 px-2.5 py-1 rounded-lg font-bold shrink-0">حذف</button>
+        </div>
+      `).join('');
+    }
+
+    function addTeacherVideo() {
+      const unit = document.getElementById('new-vid-unit').value;
+      const title = document.getElementById('new-vid-title').value.trim();
+      const url = document.getElementById('new-vid-url').value.trim();
+      if (!title || !url) {
+        showToast('يرجى إدخال عنوان الفيديو ورابط اليوتيوب', 'error');
+        return;
+      }
+      state.videos.unshift({ id: 'V' + Date.now(), unit, title, url });
+      document.getElementById('new-vid-title').value = '';
+      document.getElementById('new-vid-url').value = '';
+      saveState();
+      renderTeacherVideosManager();
+      showToast('تمت إضافة فيديو الشرح بنجاح');
+    }
+
+    function deleteTeacherVideo(idx) {
+      state.videos.splice(idx, 1);
+      saveState();
+      renderTeacherVideosManager();
+      showToast('تم حذف الفيديو', 'info');
+    }
+// ... existing code ...
