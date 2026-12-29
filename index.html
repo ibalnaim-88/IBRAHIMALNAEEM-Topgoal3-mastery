@@ -1248,8 +1248,7 @@
         .catch(() => {});
     })();
 
-    function getRealSceneAudioUrl(skillId, sceneIdx) {
-      const key = `${skillId}_${sceneIdx + 1}`;
+    function getRealAudioByKey(key) {
       if (localRecordedAudio[key]) return localRecordedAudio[key].url;
       if (realAudioManifest[key]) {
         const f = realAudioManifest[key];
@@ -1258,13 +1257,12 @@
       return null;
     }
 
+    function getRealSceneAudioUrl(skillId, sceneIdx) {
+      return getRealAudioByKey(`${skillId}_${sceneIdx + 1}`);
+    }
+
     function getRealLessonAudioUrl(skillId) {
-      if (localRecordedAudio[skillId]) return localRecordedAudio[skillId].url;
-      if (realAudioManifest[skillId]) {
-        const f = realAudioManifest[skillId];
-        return /^https?:|^blob:|^data:|^\//.test(f) ? f : ('audio/' + f);
-      }
-      return null;
+      return getRealAudioByKey(skillId);
     }
 
     function stopRealAudioElement() {
@@ -1272,6 +1270,7 @@
       if (el) {
         el.onended = null;
         el.onerror = null;
+        el.ontimeupdate = null;
         try { el.pause(); el.currentTime = 0; } catch (e) {}
       }
     }
@@ -2453,8 +2452,23 @@
         vPlayer.subtitle = sc.winNarration || '🎉 ممتاز يا بطل! إجابة صحيحة!';
         vPlayer.subtitleLang = 'ar';
         renderVideoLessonUI();
-        speakText(vPlayer.subtitle, null, 'ar');
-        setTimeout(() => { vPlayer.isSpeaking = false; }, 3500);
+        const winUrl = getRealAudioByKey(lesson.skillId + '_win');
+        if (winUrl && !vPlayer.muted) {
+          const el = document.getElementById('studioRealAudio');
+          if (el) {
+            stopRealAudioElement();
+            el.playbackRate = vPlayer.rate;
+            el.src = winUrl;
+            el.onended = () => { vPlayer.isSpeaking = false; };
+            el.onerror = () => { speakText(vPlayer.subtitle, null, 'ar'); };
+            el.play().catch(() => { speakText(vPlayer.subtitle, null, 'ar'); });
+          } else {
+            speakText(vPlayer.subtitle, null, 'ar');
+          }
+        } else {
+          speakText(vPlayer.subtitle, null, 'ar');
+          setTimeout(() => { vPlayer.isSpeaking = false; }, 3500);
+        }
         showToast('🏆 بطل! +50 نقطة إتقان وإتمام الدرس بنجاح!');
       } else {
         vPlayer.quizWrongIdx = optIdx;
@@ -2482,11 +2496,9 @@
           renderVideoLessonUI();
         }
         if (sceneIdx < lesson.scenes.length - 1) {
-          vPlayer.timerId = setTimeout(() => {
-            if (vPlayer.runToken === token && vPlayer.playing) {
-              startVideoScene(sceneIdx + 1);
-            }
-          }, 700);
+          if (vPlayer.runToken === token && vPlayer.playing) {
+            startVideoScene(sceneIdx + 1);
+          }
         } else {
           // Wait interactively on Scene 5 boss challenge!
           vPlayer.playing = false;
